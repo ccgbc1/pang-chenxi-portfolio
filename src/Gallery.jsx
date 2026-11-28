@@ -1,0 +1,337 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useImageEntrances } from './motion.js'
+import SectionHeading from './SectionHeading.jsx'
+import { PortfolioButton } from './SpecularButton.jsx'
+import { photographs, sceneLink, scenes, treeAsset } from './portfolio.js'
+
+function Lightbox({ images, index, onSelect, onClose }) {
+  const dialogRef = useRef(null)
+  const pointerStart = useRef(null)
+  const suppressClick = useRef(false)
+  const image = images[index]
+
+  useEffect(() => {
+    if (!dialogRef.current.open) dialogRef.current.showModal()
+  }, [])
+
+  function changeImage(nextIndex) {
+    if (nextIndex >= 0 && nextIndex < images.length) onSelect(nextIndex)
+  }
+
+  function handleKeys(event) {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    event.preventDefault()
+    changeImage(index + (event.key === 'ArrowLeft' ? -1 : 1))
+  }
+
+  function startPointer(event) {
+    if (!event.isPrimary || event.button !== 0) return
+    suppressClick.current = false
+    pointerStart.current = { id: event.pointerId, x: event.clientX, y: event.clientY }
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  function finishPointer(event) {
+    const start = pointerStart.current
+    if (!start || start.id !== event.pointerId) return
+    pointerStart.current = null
+    const dx = event.clientX - start.x
+    const dy = event.clientY - start.y
+    suppressClick.current = Math.hypot(dx, dy) > 12
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy)) {
+      changeImage(index - Math.sign(dx))
+    }
+  }
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="lightbox"
+      aria-label="大图查看"
+      onClose={onClose}
+      onKeyDown={handleKeys}
+      onPointerDown={startPointer}
+      onPointerUp={finishPointer}
+      onPointerCancel={() => { pointerStart.current = null }}
+      onClick={(event) => {
+        if (event.button !== 0) return
+        if (!suppressClick.current) dialogRef.current.close()
+        suppressClick.current = false
+      }}
+    >
+      <img key={image.full} src={image.full} alt={image.alt} draggable="false" />
+    </dialog>
+  )
+}
+
+function ImageCollection({ className, label, images }) {
+  const gridRef = useRef(null)
+  const [selected, setSelected] = useState(null)
+  useImageEntrances(gridRef, images)
+
+  return (
+    <>
+      <div ref={gridRef} className={className} role="group" aria-label={label}>
+        {images.map((image, index) => (
+          <div key={image.thumb} className="image-slot">
+            <button
+              className="image-tile"
+              type="button"
+              onClick={() => setSelected(index)}
+              aria-label={`放大 ${image.alt}`}
+            >
+              <img src={image.thumb} alt="" loading="lazy" decoding="async" />
+            </button>
+          </div>
+        ))}
+      </div>
+      {selected !== null && (
+        <Lightbox
+          images={images}
+          index={selected}
+          onSelect={setSelected}
+          onClose={() => setSelected(null)}
+        />
+      )}
+    </>
+  )
+}
+
+function ScenePlayer({ scene }) {
+  const videoRef = useRef(null)
+  const [started, setStarted] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  return (
+    <>
+      <video
+        ref={videoRef}
+        className="scene-video"
+        src={scene.video.src}
+        poster={scene.video.poster}
+        controls
+        playsInline
+        preload="none"
+        aria-label={`${scene.title} 视频`}
+        onPlay={() => setStarted(true)}
+        onError={() => setFailed(true)}
+      />
+      {!started && !failed && (
+        <PortfolioButton
+          className="scene-play"
+          type="button"
+          onClick={() => videoRef.current.play().catch(() => {})}
+          aria-label={`播放 ${scene.title}`}
+        >
+          <span className="playback-icon" data-playing="false" aria-hidden="true" />
+          播放视频
+        </PortfolioButton>
+      )}
+      {failed && <p className="scene-error" role="status">视频加载失败</p>}
+    </>
+  )
+}
+
+function sceneAtLocation() {
+  return scenes.findIndex((scene) => window.location.hash === sceneLink(scene.id))
+}
+
+function closestSlide(track) {
+  return Math.round(track.scrollLeft / Math.max(1, track.clientWidth))
+}
+
+export default function Work() {
+  const trackRef = useRef(null)
+  const drag = useRef(null)
+  const suppressClick = useRef(false)
+  const [active, setActive] = useState(() => Math.max(0, sceneAtLocation()))
+  const scene = scenes[active]
+
+  useLayoutEffect(() => {
+    function revealLinkedScene() {
+      const index = sceneAtLocation()
+      if (index < 0) return
+      const track = trackRef.current
+      track.scrollLeft = index * track.clientWidth
+      setActive(index)
+      track.closest('#work').scrollIntoView({ block: 'start', behavior: 'instant' })
+    }
+
+    revealLinkedScene()
+    window.addEventListener('hashchange', revealLinkedScene)
+    return () => window.removeEventListener('hashchange', revealLinkedScene)
+  }, [])
+
+  function updateScene(index) {
+    setActive(index)
+    const hash = sceneLink(scenes[index].id)
+    if (window.location.hash.startsWith('#work/') && window.location.hash !== hash) {
+      window.history.replaceState(window.history.state, '', hash)
+    }
+  }
+
+  function goToScene(index) {
+    const next = Math.min(scenes.length - 1, Math.max(0, index))
+    trackRef.current.scrollLeft = next * trackRef.current.clientWidth
+    updateScene(next)
+  }
+
+  function handleScroll(event) {
+    const index = closestSlide(event.currentTarget)
+    if (index !== active && scenes[index]) updateScene(index)
+  }
+
+  function handleKeys(event) {
+    if (event.target !== event.currentTarget) return
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    event.preventDefault()
+    goToScene(active + (event.key === 'ArrowLeft' ? -1 : 1))
+  }
+
+  function startDrag(event) {
+    suppressClick.current = false
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('button')) return
+    if (event.target instanceof HTMLVideoElement && event.target.getBoundingClientRect().bottom - event.clientY < 55) return
+
+    drag.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      offset: event.currentTarget.scrollLeft,
+      index: active,
+      moved: false,
+    }
+  }
+
+  function moveDrag(event) {
+    const gesture = drag.current
+    if (!gesture || gesture.id !== event.pointerId) return
+    const distance = gesture.x - event.clientX
+    const track = event.currentTarget
+
+    if (!gesture.moved) {
+      if (Math.abs(distance) < 9 || Math.abs(distance) < Math.abs(gesture.y - event.clientY)) return
+      gesture.moved = true
+      track.dataset.dragging = 'true'
+      track.setPointerCapture(event.pointerId)
+    }
+
+    event.preventDefault()
+    track.scrollLeft = gesture.offset + distance
+  }
+
+  function endDrag(event) {
+    const gesture = drag.current
+    if (!gesture || gesture.id !== event.pointerId) return
+    drag.current = null
+    if (!gesture.moved) return
+
+    const track = event.currentTarget
+    const distance = gesture.x - event.clientX
+    const next = event.type === 'pointerup' && Math.abs(distance) >= 42
+      ? gesture.index + Math.sign(distance)
+      : closestSlide(track)
+    delete track.dataset.dragging
+    suppressClick.current = true
+    goToScene(next)
+  }
+
+  function preventDragClick(event) {
+    if (!suppressClick.current) return
+    suppressClick.current = false
+    event.preventDefault()
+    event.stopPropagation()
+  }
+
+  return (
+    <section className="section work" id="work" aria-labelledby="work-title">
+      <div className="frame">
+        <SectionHeading id="work-title" title="SCENE WORK" label="场景作品" />
+        <div className="scene-tabs" role="group" aria-label="选择场景">
+          {scenes.map(({ id, title }, index) => (
+            <button key={id} type="button" aria-pressed={index === active} onClick={() => goToScene(index)}>
+              {title}
+            </button>
+          ))}
+        </div>
+        <div className="scene-carousel">
+          <button
+            className="scene-arrow scene-arrow--previous"
+            type="button"
+            aria-label="上一部"
+            aria-controls="scene-track"
+            disabled={active === 0}
+            onClick={() => goToScene(active - 1)}
+          >
+            <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M12.5 2.5 3 8l9.5 5.5z" />
+            </svg>
+          </button>
+          <div
+            ref={trackRef}
+            className="scene-track"
+            id="scene-track"
+            role="region"
+            aria-label="场景影片横向展映"
+            tabIndex={0}
+            onScroll={handleScroll}
+            onKeyDown={handleKeys}
+            onPointerDown={startDrag}
+            onPointerMove={moveDrag}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+            onPointerLeave={() => { if (!drag.current?.moved) drag.current = null }}
+            onClickCapture={preventDragClick}
+          >
+            {scenes.map((entry, index) => (
+              <div className="scene-slide" key={entry.id} inert={active !== index}>
+                <div className="scene-screen">
+                  {active === index
+                    ? <ScenePlayer scene={entry} />
+                    : <img src={entry.images[0].thumb} alt="" loading="lazy" decoding="async" draggable="false" />}
+                </div>
+              </div>
+            ))}
+          </div>
+          <button
+            className="scene-arrow scene-arrow--next"
+            type="button"
+            aria-label="下一部"
+            aria-controls="scene-track"
+            disabled={active === scenes.length - 1}
+            onClick={() => goToScene(active + 1)}
+          >
+            <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M3.5 2.5 13 8l-9.5 5.5z" />
+            </svg>
+          </button>
+        </div>
+        <div className="scene-caption">
+          <h3 aria-live="polite">{scene.title}</h3>
+          <p><span>4K</span><span>{scene.video.duration}</span></p>
+        </div>
+        <ImageCollection
+          key={scene.id}
+          className="scene-stills"
+          label={`${scene.title} 作品截图`}
+          images={scene.images}
+        />
+        <section className="asset-section" aria-labelledby="tree-title">
+          <h3 id="tree-title">古树资产</h3>
+          <ImageCollection className="asset-image" label="古树资产图片" images={[treeAsset]} />
+        </section>
+      </div>
+    </section>
+  )
+}
+
+export function Photography() {
+  return (
+    <section className="section photography" id="photography" aria-labelledby="photo-title">
+      <div className="frame">
+        <SectionHeading id="photo-title" title="PHOTOGRAPHY" label="摄影作品" />
+        <ImageCollection className="photo-grid" label="摄影作品组图" images={photographs} />
+      </div>
+    </section>
+  )
+}

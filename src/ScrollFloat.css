@@ -1,0 +1,4 @@
+.scroll-float { display: block; }
+.scroll-float-text { display: block; }
+.scroll-float-word { display: inline-block; white-space: nowrap; }
+.scroll-float-char { display: inline-block; }

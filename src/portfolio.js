@@ -1,0 +1,110 @@
+const media = (file) => `${import.meta.env.BASE_URL}media/${file}`
+
+function art(slug, alt) {
+  return {
+    full: media(`gallery/${slug}.webp`),
+    thumb: media(`gallery/${slug}-thumb.webp`),
+    alt,
+  }
+}
+
+const poster = (slug) => media(`posters/${slug}.webp`)
+const film = (slug, duration) => ({
+  src: media(`films/${slug}-4k.mp4`),
+  poster: poster(slug),
+  duration,
+})
+
+export function sceneLink(id) {
+  return `#work/${id}`
+}
+
+export const profile = {
+  name: '庞晨曦',
+  role: '场景地编 / 场景美术',
+  portrait: media('portrait.jpg'),
+  summary: '环境设计背景，专注 UE5 场景地编与场景美术，关注古风叙事、空间动线与环境光影。',
+  skills: ['场景搭建', '地形与植被', '光影氛围', 'PBR 材质'],
+  emails: [
+    { label: 'Gmail', address: 'pangchenxi321@gmail.com' },
+    { label: 'QQ 邮箱', address: '2531183403@qq.com' },
+  ],
+}
+
+export const heroMedia = {
+  poster: poster('hero-reel'),
+  video: media('films/hero-reel.mp4'),
+  clips: ['wuxian', 'rift', 'ginkgo-courtyard', 'stranded', 'cyberhouse'],
+  clipSeconds: 3.8,
+}
+
+const cloudedSummit = art('clouded-summit', '露出层层云雾的雪峰')
+export const contactBackdrop = cloudedSummit.full
+
+export const scenes = [
+  {
+    id: 'wuxian',
+    title: '雾现',
+    video: film('wuxian', '2:13'),
+    images: [
+      art('temple-entrance', '雾中亮灯的寺庙山门与前院'),
+      art('ancient-tree-courtyard', '古树下的石阶通往林雾中的寺院'),
+      art('misty-pond', '雾带掠过池面，古树从水岸探向远处的灯光'),
+      art('misty-shrine', '林间石路和山崖下的古建筑'),
+      art('torchlight-passage', '火光照出石壁，狭长山道通往林雾'),
+      art('stone-pagoda', '树根、石塔与掩映在后方的建筑'),
+      art('temple-in-mist', '从屋檐下望向林雾中的高塔'),
+    ],
+  },
+  {
+    id: 'rift',
+    title: '裂谷',
+    video: film('rift', '0:27'),
+    images: [art('moonlit-passage', '月光下的峡谷、山间石阶与沿途灯火')],
+  },
+  {
+    id: 'ginkgo-courtyard',
+    title: '荒林寺',
+    video: film('ginkgo-courtyard', '0:32'),
+    images: [
+      art('ginkgo-courtyard', '金色银杏旁的古院台阶与建筑'),
+      art('forest-path', '树影落在通往古建的林间道路'),
+      art('bamboo-courtyard', '竹林旁的长廊与院落小径'),
+      art('golden-ginkgo', '越过屋顶的金色银杏树冠'),
+    ],
+  },
+  {
+    id: 'stranded',
+    title: '搁浅',
+    video: film('stranded', '0:29'),
+    images: [art('shipwreck-cove', '从临海洞口望向海湾、沉船桅杆和远山')],
+  },
+  {
+    id: 'cyberhouse',
+    title: 'Cyberhouse',
+    video: film('cyberhouse', '0:24'),
+    images: [art('riverside-structure', '林雾与浅水环绕的黄色模块建筑')],
+  },
+]
+
+export const treeAsset = art('twisted-roots', '黑色背景上独立展示的古树根系')
+
+export const photographs = [
+  art('sunrise-summit', '日出前后，雪峰山尖映出暖光'),
+  art('last-light', '远处雪岭与深色前景山坡'),
+  art('river-at-dusk', '冷色暮光中流向雪山的河流'),
+  art('mountain-reflection', '静水倒映粉色雪峰'),
+  art('meandering-river', '草地中的弯曲河道与连绵雪山'),
+  art('green-ridges', '日光斜照起伏的绿色丘陵'),
+  art('snow-mountain-and-tree', '阳光透过树梢照向雪山'),
+  cloudedSummit,
+  art('forest-waterfall', '林间瀑布冲过青苔覆盖的岩石'),
+  art('afterglow-beacon', '晚霞下海岸礁石上的红色航标'),
+  art('sunset-tide', '夕照里沿海岸礁石流动的白浪'),
+  art('bridge-and-boulders', '暮光里从礁石岸边望向亮灯的大桥'),
+  art('golden-bridge', '金色桥塔在水面形成倒影'),
+  art('blue-hour-bridge', '蓝调时刻的跨水大桥与水面灯光'),
+  art('rocky-shore', '暮色下的细浪和岸边岩石'),
+  art('blue-tide', '蓝色长曝光海水环绕礁石'),
+  art('coastal-beacon', '海岸航标与天边的橙色余光'),
+]

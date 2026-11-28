@@ -1,0 +1,65 @@
+name: Publish portfolio to GitHub Pages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release tag containing the full portfolio ZIP
+        default: v1.0.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the complete portfolio release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PORTFOLIO_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+        run: |
+          gh release download "$PORTFOLIO_TAG" --repo "$GITHUB_REPOSITORY" --pattern pang-chenxi-portfolio-full.zip
+          unzip -q pang-chenxi-portfolio-full.zip 'dist/*'
+
+      - name: Prepare the 4K web edition of Wuxian
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          video=dist/media/films/wuxian-4k.mp4
+          ffmpeg -hide_banner -loglevel error -stats -i "$video" \
+            -map 0:v:0 -map '0:a:0?' -c:v libx264 -preset veryfast \
+            -crf 20 -maxrate 20M -bufsize 40M -pix_fmt yuv420p \
+            -c:a aac -b:a 192k -movflags +faststart wuxian-web.mp4
+          mv wuxian-web.mp4 "$video"
+          test "$(du -sb dist | cut -f1)" -lt 1000000000
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the portfolio
+        id: deployment
+        uses: actions/deploy-pages@v4
