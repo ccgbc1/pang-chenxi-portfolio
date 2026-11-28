@@ -101,32 +101,90 @@ function ScenePlayer({ scene }) {
   const videoRef = useRef(null)
   const [started, setStarted] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [streamRequested, setStreamRequested] = useState(false)
+  const [streamReady, setStreamReady] = useState(false)
+  const preparing = streamRequested && !streamReady
+
+  useEffect(() => {
+    if (!__PORTFOLIO_STREAM_FILMS__ || !streamRequested) return
+
+    const video = videoRef.current
+    let disposed = false
+    let player
+    const fail = () => {
+      if (!disposed) setFailed(true)
+    }
+
+    import('hls.js/light').then(({ default: Hls }) => {
+      if (disposed) return
+      if (!Hls.isSupported()) {
+        fail()
+        return
+      }
+
+      player = new Hls({ maxBufferLength: 15, maxMaxBufferLength: 30 })
+      player.on(Hls.Events.ERROR, (_event, data) => {
+        if (!data.fatal) return
+        player.stopLoad()
+        fail()
+      })
+      player.on(Hls.Events.MANIFEST_PARSED, () => {
+        video.play().catch((error) => {
+          if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') fail()
+        }).finally(() => {
+          if (!disposed) setStreamReady(true)
+        })
+      })
+      player.loadSource(scene.video.src)
+      player.attachMedia(video)
+    }).catch(fail)
+
+    return () => {
+      disposed = true
+      player?.destroy()
+    }
+  }, [scene.video.src, streamRequested])
+
+  function playScene() {
+    const video = videoRef.current
+    if (__PORTFOLIO_STREAM_FILMS__ && !video.getAttribute('src')) {
+      if (!video.canPlayType('application/vnd.apple.mpegurl')) {
+        setStreamRequested(true)
+        return
+      }
+      video.src = scene.video.src
+    }
+    video.play().catch((error) => {
+      if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') setFailed(true)
+    })
+  }
 
   return (
     <>
       <video
         ref={videoRef}
         className="scene-video"
-        src={scene.video.src}
+        src={__PORTFOLIO_STREAM_FILMS__ ? undefined : scene.video.src}
         poster={scene.video.poster}
-        controls
+        controls={!__PORTFOLIO_STREAM_FILMS__ || started}
         playsInline
         preload="none"
         aria-label={`${scene.title} 视频`}
         onPlay={() => setStarted(true)}
         onError={() => setFailed(true)}
       />
-      {!started && !failed && (
+      {!started && !failed && !preparing && (
         <PortfolioButton
           className="scene-play"
           type="button"
-          onClick={() => videoRef.current.play().catch(() => {})}
+          onClick={playScene}
           aria-label={`播放 ${scene.title}`}
         >
           <span className="playback-icon" data-playing="false" aria-hidden="true" />
           播放视频
         </PortfolioButton>
       )}
+      {preparing && !started && !failed && <p className="scene-error" role="status">正在加载视频…</p>}
       {failed && <p className="scene-error" role="status">视频加载失败</p>}
     </>
   )

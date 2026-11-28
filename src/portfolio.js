@@ -10,7 +10,9 @@ function art(slug, alt) {
 
 const poster = (slug) => media(`posters/${slug}.webp`)
 const film = (slug, duration) => ({
-  src: media(`films/${slug}-4k.mp4`),
+  src: media(__PORTFOLIO_STREAM_FILMS__
+    ? `films/streams/${slug}/index.m3u8`
+    : `films/${slug}-4k.mp4`),
   poster: poster(slug),
   duration,
 })
