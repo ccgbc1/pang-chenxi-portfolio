@@ -192,6 +192,42 @@ function ScenePlayer({ scene }) {
   )
 }
 
+function SceneDetails({ scene }) {
+  return (
+    <section className="scene-details" aria-labelledby="scene-title">
+      <div className="scene-details-heading">
+        <p className="scene-details-label">制作说明</p>
+        <h3 id="scene-title" aria-live="polite">{scene.title}</h3>
+      </div>
+      <dl className="scene-facts">
+        <div>
+          <dt>创作方式</dt>
+          <dd>{scene.creation}</dd>
+        </div>
+        {scene.productionTime && (
+          <div>
+            <dt>制作周期</dt>
+            <dd>{scene.productionTime}</dd>
+          </div>
+        )}
+      </dl>
+      {scene.notes && (
+        <dl className="scene-notes">
+          {scene.notes.map(({ label, text }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <p className="scene-video-meta">
+        <span>4K</span><span className="sr-only">视频时长</span><span>{scene.video.duration}</span>
+      </p>
+    </section>
+  )
+}
+
 function sceneAtLocation() {
   return scenes.findIndex((scene) => window.location.hash === sceneLink(scene.id))
 }
@@ -201,6 +237,7 @@ function closestSlide(track) {
 }
 
 export default function Work() {
+  const tabsRef = useRef(null)
   const trackRef = useRef(null)
   const drag = useRef(null)
   const suppressClick = useRef(false)
@@ -221,6 +258,14 @@ export default function Work() {
     window.addEventListener('hashchange', revealLinkedScene)
     return () => window.removeEventListener('hashchange', revealLinkedScene)
   }, [])
+
+  useLayoutEffect(() => {
+    const tabs = tabsRef.current
+    const { offsetLeft, offsetWidth } = tabs.children[active]
+    if (offsetLeft < tabs.scrollLeft || offsetLeft + offsetWidth > tabs.scrollLeft + tabs.clientWidth) {
+      tabs.scrollLeft = offsetLeft - (tabs.clientWidth - offsetWidth) / 2
+    }
+  }, [active])
 
   function updateScene(index) {
     setActive(index)
@@ -307,75 +352,77 @@ export default function Work() {
     <section className="section work" id="work" aria-labelledby="work-title">
       <div className="frame">
         <SectionHeading id="work-title" title="SCENE WORK" label="场景作品" />
-        <div className="scene-tabs" role="group" aria-label="选择场景">
-          {scenes.map(({ id, title }, index) => (
+        <div className="scene-tabs" ref={tabsRef} role="group" aria-label="选择场景">
+          {scenes.map(({ id, title, images }, index) => (
             <button key={id} type="button" aria-pressed={index === active} onClick={() => goToScene(index)}>
-              {title}
+              <img src={images[0].thumb} alt="" loading="lazy" decoding="async" />
+              <span>{title}</span>
             </button>
           ))}
         </div>
-        <div className="scene-carousel">
-          <button
-            className="scene-arrow scene-arrow--previous"
-            type="button"
-            aria-label="上一部"
-            aria-controls="scene-track"
-            disabled={active === 0}
-            onClick={() => goToScene(active - 1)}
-          >
-            <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true">
-              <path fill="currentColor" d="M12.5 2.5 3 8l9.5 5.5z" />
-            </svg>
-          </button>
-          <div
-            ref={trackRef}
-            className="scene-track"
-            id="scene-track"
-            role="region"
-            aria-label="场景影片横向展映"
-            tabIndex={0}
-            onScroll={handleScroll}
-            onKeyDown={handleKeys}
-            onPointerDown={startDrag}
-            onPointerMove={moveDrag}
-            onPointerUp={endDrag}
-            onPointerCancel={endDrag}
-            onPointerLeave={() => { if (!drag.current?.moved) drag.current = null }}
-            onClickCapture={preventDragClick}
-          >
-            {scenes.map((entry, index) => (
-              <div className="scene-slide" key={entry.id} inert={active !== index}>
-                <div className="scene-screen">
-                  {active === index
-                    ? <ScenePlayer scene={entry} />
-                    : <img src={entry.images[0].thumb} alt="" loading="lazy" decoding="async" draggable="false" />}
-                </div>
+        <div className="scene-feature">
+          <SceneDetails scene={scene} />
+          <div className="scene-media">
+            <div className="scene-carousel" style={{ '--scene-aspect': scene.video.frameAspect }}>
+              <button
+                className="scene-arrow scene-arrow--previous"
+                type="button"
+                aria-label="上一部"
+                aria-controls="scene-track"
+                disabled={active === 0}
+                onClick={() => goToScene(active - 1)}
+              >
+                <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true">
+                  <path fill="currentColor" d="M12.5 2.5 3 8l9.5 5.5z" />
+                </svg>
+              </button>
+              <div
+                ref={trackRef}
+                className="scene-track"
+                id="scene-track"
+                role="region"
+                aria-label="场景影片横向展映"
+                tabIndex={0}
+                onScroll={handleScroll}
+                onKeyDown={handleKeys}
+                onPointerDown={startDrag}
+                onPointerMove={moveDrag}
+                onPointerUp={endDrag}
+                onPointerCancel={endDrag}
+                onPointerLeave={() => { if (!drag.current?.moved) drag.current = null }}
+                onClickCapture={preventDragClick}
+              >
+                {scenes.map((entry, index) => (
+                  <div className="scene-slide" key={entry.id} inert={active !== index}>
+                    <div className="scene-screen">
+                      {active === index
+                        ? <ScenePlayer scene={entry} />
+                        : <img src={entry.images[0].thumb} alt="" loading="lazy" decoding="async" draggable="false" />}
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+              <button
+                className="scene-arrow scene-arrow--next"
+                type="button"
+                aria-label="下一部"
+                aria-controls="scene-track"
+                disabled={active === scenes.length - 1}
+                onClick={() => goToScene(active + 1)}
+              >
+                <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true">
+                  <path fill="currentColor" d="M3.5 2.5 13 8l-9.5 5.5z" />
+                </svg>
+              </button>
+            </div>
+            <ImageCollection
+              key={scene.id}
+              className="scene-stills"
+              label={`${scene.title} 作品截图`}
+              images={scene.images}
+            />
           </div>
-          <button
-            className="scene-arrow scene-arrow--next"
-            type="button"
-            aria-label="下一部"
-            aria-controls="scene-track"
-            disabled={active === scenes.length - 1}
-            onClick={() => goToScene(active + 1)}
-          >
-            <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true">
-              <path fill="currentColor" d="M3.5 2.5 13 8l-9.5 5.5z" />
-            </svg>
-          </button>
         </div>
-        <div className="scene-caption">
-          <h3 aria-live="polite">{scene.title}</h3>
-          <p><span>4K</span><span>{scene.video.duration}</span></p>
-        </div>
-        <ImageCollection
-          key={scene.id}
-          className="scene-stills"
-          label={`${scene.title} 作品截图`}
-          images={scene.images}
-        />
         <section className="asset-section" aria-labelledby="model-assets-title">
           <h3 id="model-assets-title">模型资产</h3>
           <ImageCollection className="asset-image" label="模型资产图片" images={[modelAssetOverview]} />

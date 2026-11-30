@@ -112,7 +112,9 @@ export function usePortfolioMotion(rootRef) {
       enter(work, root.querySelector('.scene-carousel'), .68, {
         xPercent: -4.5, y: 86, scale: .83, duration: 1.52,
       })
-      enter(work, root.querySelector('.scene-caption'), .94, { y: 21, scale: .99, duration: 1.12 })
+      enter(work, root.querySelector('.scene-details'), .84, {
+        xPercent: -10, y: 29, scale: .94, duration: 1.24,
+      })
 
       sectionEntrance(root.querySelector('#photo-title'))
       const about = sectionEntrance(root.querySelector('#about-title'))

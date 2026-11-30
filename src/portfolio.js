@@ -9,12 +9,14 @@ function art(slug, alt, fullExtension = 'webp') {
 }
 
 const poster = (slug) => media(`posters/${slug}.webp`)
-const film = (slug, duration) => ({
+// Size the player to the picture inside the encoded frame.
+const film = (slug, duration, frameAspect) => ({
   src: media(__PORTFOLIO_STREAM_FILMS__
     ? `films/streams/${slug}/index.m3u8`
     : `films/${slug}-4k.mp4`),
   poster: poster(slug),
   duration,
+  frameAspect,
 })
 
 export function sceneLink(id) {
@@ -47,7 +49,14 @@ export const scenes = [
   {
     id: 'wuxian',
     title: '雾现',
-    video: film('wuxian', '2:13'),
+    video: film('wuxian', '2:13', '3840 / 1608'),
+    creation: '个人创作',
+    productionTime: '4 周',
+    notes: [
+      { label: '场景定位', text: '藏在山野林间的一处隐秘遗迹。' },
+      { label: '空间动线', text: '河边 → 村庄 → 洞穴 → 寺庙，四个核心场景依次递进。' },
+      { label: '参考与资产', text: '参考 AI 场景概念图，部分植被和寺庙建筑构件为自制资产。' },
+    ],
     images: [
       art('temple-entrance', '雾中亮灯的寺庙山门与前院'),
       art('ancient-tree-courtyard', '古树下的石阶通往林雾中的寺院'),
@@ -61,13 +70,25 @@ export const scenes = [
   {
     id: 'rift',
     title: '裂谷',
-    video: film('rift', '0:27'),
+    video: film('rift', '0:27', '3840 / 1956'),
+    creation: '单帧临摹与个人创作',
+    productionTime: '2 周',
+    notes: [
+      { label: '场景定位', text: '海浪侵蚀小岛形成的山谷。' },
+      { label: '场景调整', text: '在原作基础上沿山势增设梯田，并重新组织村落排布，让山谷更有生活气息。' },
+    ],
     images: [art('moonlit-passage', '月光下的峡谷、山间石阶与沿途灯火')],
   },
   {
     id: 'ginkgo-courtyard',
     title: '荒林寺',
-    video: film('ginkgo-courtyard', '0:32'),
+    video: film('ginkgo-courtyard', '0:32', '3840 / 1424'),
+    creation: '个人创作',
+    productionTime: '8 周',
+    notes: [
+      { label: '场景定位', text: '位于山顶的荒废寺庙。' },
+      { label: '自制资产', text: '场景中的核心植被与建筑均为自制资产。' },
+    ],
     images: [
       art('ginkgo-courtyard', '金色银杏旁的古院台阶与建筑'),
       art('forest-path', '树影落在通往古建的林间道路'),
@@ -78,13 +99,19 @@ export const scenes = [
   {
     id: 'stranded',
     title: '搁浅',
-    video: film('stranded', '0:29'),
+    video: film('stranded', '0:29', '3840 / 1424'),
+    creation: '个人创作',
+    productionTime: '4 天',
+    notes: [
+      { label: '场景定位', text: '风暴过后留在海滩上的遗迹。' },
+    ],
     images: [art('shipwreck-cove', '从临海洞口望向海湾、沉船桅杆和远山')],
   },
   {
     id: 'cyberhouse',
     title: 'Cyberhouse',
-    video: film('cyberhouse', '0:24'),
+    video: film('cyberhouse', '0:24', '3840 / 1608'),
+    creation: '临摹',
     images: [art('riverside-structure', '林雾与浅水环绕的黄色模块建筑')],
   },
 ]
