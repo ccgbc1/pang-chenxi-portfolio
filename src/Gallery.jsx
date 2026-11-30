@@ -46,7 +46,8 @@ function Lightbox({ images, index, onSelect, onClose }) {
   return (
     <dialog
       ref={dialogRef}
-      className="lightbox"
+      className={image.cropAspect ? 'lightbox lightbox--cropped' : 'lightbox'}
+      style={{ '--image-crop-aspect': image.cropAspect }}
       aria-label="大图查看"
       onClose={onClose}
       onKeyDown={handleKeys}
@@ -76,6 +77,7 @@ function ImageCollection({ className, label, images }) {
           <div key={image.thumb} className="image-slot">
             <button
               className="image-tile"
+              style={{ '--image-crop-aspect': image.cropAspect }}
               type="button"
               onClick={() => setSelected(index)}
               aria-label={`放大 ${image.alt}`}

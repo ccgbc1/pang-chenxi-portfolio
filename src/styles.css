@@ -471,17 +471,17 @@ button:focus-visible, a:focus-visible {
 
 .asset-section h3 { margin-bottom: 10px; font-size: 1.125rem; font-weight: 650; }
 .asset-image { max-width: min(100%, 1120px); }
-.asset-image .image-tile { aspect-ratio: 16 / 9; }
-.asset-image .image-tile img { object-fit: contain; background: #070909; }
+.asset-image .image-tile { aspect-ratio: var(--image-crop-aspect, 16 / 9); }
 
 .photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(9px, 1.25vw, 20px); }
 .photo-grid .image-tile { aspect-ratio: 3 / 2; }
 
 .lightbox {
+  --lightbox-padding: clamp(18px, 5vmin, 88px);
   position: fixed;
   inset: 0;
   margin: 0;
-  padding: clamp(18px, 5vmin, 88px);
+  padding: var(--lightbox-padding);
   border: 0;
   outline: 0;
   width: 100%;
@@ -499,6 +499,13 @@ button:focus-visible, a:focus-visible {
   backdrop-filter: blur(26px) saturate(.78);
 }
 .lightbox > img { width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.lightbox--cropped[open] { display: grid; place-items: center; }
+.lightbox--cropped > img {
+  width: min(100%, calc((100dvh - 2 * var(--lightbox-padding)) * var(--image-crop-aspect)));
+  height: auto;
+  aspect-ratio: var(--image-crop-aspect);
+  object-fit: cover;
+}
 html:has(.lightbox[open]) .target-cursor { visibility: hidden; }
 html:has(.lightbox[open]) .lightbox,
 html:has(.lightbox[open]) .lightbox > img { cursor: auto !important; }

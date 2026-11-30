@@ -89,7 +89,10 @@ export const scenes = [
   },
 ]
 
-export const modelAssetOverview = art('model-assets-overview', '古建筑模块、屋顶构件与树木模型总览', 'jpg')
+export const modelAssetOverview = {
+  ...art('model-assets-overview', '古建筑模块、屋顶构件与树木模型总览', 'jpg'),
+  cropAspect: 2.4,
+}
 
 export const photographs = [
   art('sunrise-summit', '日出前后，雪峰山尖映出暖光'),
