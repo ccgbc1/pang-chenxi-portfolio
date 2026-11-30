@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useImageEntrances } from './motion.js'
 import SectionHeading from './SectionHeading.jsx'
 import { PortfolioButton } from './SpecularButton.jsx'
-import { photographs, sceneLink, scenes, treeAsset } from './portfolio.js'
+import { modelAssetOverview, photographs, sceneLink, scenes } from './portfolio.js'
 
 function Lightbox({ images, index, onSelect, onClose }) {
   const dialogRef = useRef(null)
@@ -374,9 +374,9 @@ export default function Work() {
           label={`${scene.title} 作品截图`}
           images={scene.images}
         />
-        <section className="asset-section" aria-labelledby="tree-title">
-          <h3 id="tree-title">古树资产</h3>
-          <ImageCollection className="asset-image" label="古树资产图片" images={[treeAsset]} />
+        <section className="asset-section" aria-labelledby="model-assets-title">
+          <h3 id="model-assets-title">模型资产</h3>
+          <ImageCollection className="asset-image" label="模型资产图片" images={[modelAssetOverview]} />
         </section>
       </div>
     </section>

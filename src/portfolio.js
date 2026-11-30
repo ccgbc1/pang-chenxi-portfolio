@@ -1,8 +1,8 @@
 const media = (file) => `${import.meta.env.BASE_URL}media/${file}`
 
-function art(slug, alt) {
+function art(slug, alt, fullExtension = 'webp') {
   return {
-    full: media(`gallery/${slug}.webp`),
+    full: media(`gallery/${slug}.${fullExtension}`),
     thumb: media(`gallery/${slug}-thumb.webp`),
     alt,
   }
@@ -89,7 +89,7 @@ export const scenes = [
   },
 ]
 
-export const treeAsset = art('twisted-roots', '黑色背景上独立展示的古树根系')
+export const modelAssetOverview = art('model-assets-overview', '古建筑模块、屋顶构件与树木模型总览', 'jpg')
 
 export const photographs = [
   art('sunrise-summit', '日出前后，雪峰山尖映出暖光'),

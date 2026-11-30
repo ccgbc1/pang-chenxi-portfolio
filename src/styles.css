@@ -470,7 +470,8 @@ button:focus-visible, a:focus-visible {
 }
 
 .asset-section h3 { margin-bottom: 10px; font-size: 1.125rem; font-weight: 650; }
-.asset-image { max-width: min(100%, 300px); }
+.asset-image { max-width: min(100%, 1120px); }
+.asset-image .image-tile { aspect-ratio: 16 / 9; }
 .asset-image .image-tile img { object-fit: contain; background: #070909; }
 
 .photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(9px, 1.25vw, 20px); }
