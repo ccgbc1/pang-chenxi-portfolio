@@ -74,7 +74,7 @@ function ImageCollection({ className, label, images }) {
     <>
       <div ref={gridRef} className={className} role="group" aria-label={label}>
         {images.map((image, index) => (
-          <div key={image.thumb} className="image-slot">
+          <div key={image.thumb} className={image.panorama ? 'image-slot image-slot--panorama' : 'image-slot'}>
             <button
               className="image-tile"
               style={{ '--image-crop-aspect': image.cropAspect }}

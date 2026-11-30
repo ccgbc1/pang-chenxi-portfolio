@@ -473,8 +473,30 @@ button:focus-visible, a:focus-visible {
 .asset-image { max-width: min(100%, 1120px); }
 .asset-image .image-tile { aspect-ratio: var(--image-crop-aspect, 16 / 9); }
 
-.photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(9px, 1.25vw, 20px); }
+.photo-grid {
+  --photo-columns: 4;
+  --photo-gap: clamp(9px, 1.25vw, 20px);
+  --photo-column: calc((100% - (var(--photo-columns) - 1) * var(--photo-gap)) / var(--photo-columns));
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--photo-gap);
+}
+
+.photo-grid .image-slot { flex: 1 1 var(--photo-column); }
 .photo-grid .image-tile { aspect-ratio: 3 / 2; }
+.photo-grid .image-slot--panorama { flex-basis: calc(100% - var(--photo-column) - var(--photo-gap)); }
+.photo-grid .image-slot--panorama .image-tile { aspect-ratio: 3 / 1; }
+
+@media (width > 1100px) {
+  .photo-grid .image-slot:has(+ .image-slot--panorama) { position: relative; }
+
+  .photo-grid .image-slot:has(+ .image-slot--panorama) .image-tile {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
 
 .lightbox {
   --lightbox-padding: clamp(18px, 5vmin, 88px);
@@ -615,7 +637,8 @@ html:has(.lightbox[open]) .lightbox > img { cursor: auto !important; }
 .contact-footer a { color: var(--paper); white-space: nowrap; }
 
 @media (max-width: 1100px) {
-  .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .photo-grid { --photo-columns: 3; }
+  .photo-grid .image-slot--panorama { flex-basis: 100%; }
   .about-inner { grid-template-columns: auto minmax(0, 1fr); }
   .skill-list { grid-column: 2; justify-content: flex-start; }
 }
@@ -631,7 +654,7 @@ html:has(.lightbox[open]) .lightbox > img { cursor: auto !important; }
   .hero-footer { min-height: 57px; }
   .hero-credit { gap: 6px; }
   .hero-credit span:last-child { display: none; }
-  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-grid { --photo-columns: 2; }
   .portrait { width: 70px; height: 70px; }
   .about-inner { gap: 14px; }
   .skill-list { grid-column: 1 / -1; }
