@@ -43,23 +43,26 @@ export const heroMedia = {
 }
 
 export const toolLogos = [
-  { name: 'Substance 3D Painter', file: 'substance-painter.svg' },
-  { name: 'Unreal Engine', file: 'unreal-engine.svg', tone: 'light' },
-  { name: 'Premiere Pro', file: 'premiere-pro.svg' },
-  { name: 'RizomUV', file: 'rizomuv.png' },
-  { name: '3ds Max', file: '3ds-max.svg' },
-  { name: 'SpeedTree', file: 'speedtree.png', wordmark: true },
-  { name: 'Eagle', file: 'eagle.png' },
-  { name: 'ZBrush', file: 'zbrush.svg' },
-  { name: 'Photoshop', file: 'photoshop.svg' },
-  { name: 'ChatGPT', file: 'chatgpt.png', tone: 'on-white' },
-  { name: 'Epic Games', file: 'epic-games.svg', tone: 'light' },
-  { name: 'Blender', file: 'blender.svg', wordmark: true, tone: 'on-white' },
-  { name: 'Marmoset Toolbag', file: 'marmoset.webp' },
-].map(({ file, ...logo }) => ({ ...logo, src: media(`tools/${file}`) }))
+  ['Substance 3D Painter', 'marks/substance-painter.svg'],
+  ['Unreal Engine', 'unreal-engine.svg'],
+  ['Premiere Pro', 'marks/premiere-pro.svg'],
+  ['RizomUV', 'marks/rizomuv.png'],
+  ['3ds Max', 'marks/3ds-max.svg'],
+  ['SpeedTree', 'marks/speedtree.png'],
+  ['Eagle', 'marks/eagle.png'],
+  ['ZBrush', 'marks/zbrush.svg'],
+  ['Photoshop', 'marks/photoshop.svg'],
+  ['ChatGPT', 'marks/chatgpt.png'],
+  ['Epic Games', 'epic-games.svg'],
+  ['Blender', 'marks/blender.svg'],
+  ['Marmoset Toolbag', 'marks/marmoset.png'],
+].map(([name, file]) => ({ name, src: media(`tools/${file}`) }))
 
 export const social = {
-  wechat: { icon: media('social/wechat.svg'), qr: media('social/wechat-qr.png') },
+  qrContacts: [
+    { id: 'wechat', label: '微信', icon: media('social/wechat.svg'), qr: media('social/wechat-qr.png'), size: 764 },
+    { id: 'qq', label: 'QQ', icon: media('social/qq.svg'), qr: media('social/qq-qr.png'), size: 1093 },
+  ],
   links: [
     { label: '小红书', icon: media('social/xiaohongshu.svg'), href: 'https://www.xiaohongshu.com/user/profile/613b0b10000000001f03ecbd' },
     { label: '哔哩哔哩', icon: media('social/bilibili.svg'), href: 'https://space.bilibili.com/321593651' },

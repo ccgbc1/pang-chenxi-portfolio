@@ -4,11 +4,12 @@ import SectionHeading from './SectionHeading.jsx'
 import { PortfolioButton } from './SpecularButton.jsx'
 import { modelAssetOverview, photographs, sceneLink, scenes } from './portfolio.js'
 
-const heroDotRows = Array.from({ length: 31 }, (_, row) => {
-  const strength = 1 - row / 30
+const middleDotRow = 13
+const heroDotRows = Array.from({ length: middleDotRow * 2 + 1 }, (_, row) => {
+  const strength = 1 - Math.abs(row - middleDotRow) / middleDotRow
   return {
-    '--dot-radius': `${(.34 + 1.33 * strength).toFixed(2)}px`,
-    opacity: (.62 * strength ** 1.45).toFixed(3),
+    '--dot-radius': `${(.32 + 1.86 * strength).toFixed(2)}px`,
+    opacity: (.74 * strength ** 1.55).toFixed(3),
   }
 })
 
@@ -359,7 +360,7 @@ export default function Work() {
   return (
     <section className="section work" id="work" aria-labelledby="work-title">
       <div className="hero-dots" aria-hidden="true">
-        {heroDotRows.map((style) => <span key={style['--dot-radius']} style={style} />)}
+        {heroDotRows.map((style, row) => <span key={row} style={style} />)}
       </div>
       <div className="frame">
         <SectionHeading id="work-title" title="SCENE WORK" label="场景作品" />

@@ -29,10 +29,12 @@ function LogoLoop({ logos }) {
         <div className="tool-loop-track">
           {[false, true].map((duplicate) => (
             <ul key={String(duplicate)} className="tool-loop-list" aria-hidden={duplicate || undefined}>
-              {logos.map(({ name, src, wordmark, tone }) => (
-                <li key={name} className="tool-loop-item" data-wordmark={wordmark || undefined}>
-                  <img className="tool-mark" data-tone={tone} src={src} alt="" loading="lazy" decoding="async" />
-                  <span className={wordmark ? 'sr-only' : undefined}>{name}</span>
+              {logos.map(({ name, src }) => (
+                <li key={name} className="tool-loop-item">
+                  <span className="tool-mark-frame" aria-hidden="true">
+                    <span className="tool-mark" style={{ '--tool-mark': `url("${src}")` }} />
+                  </span>
+                  <span>{name}</span>
                 </li>
               ))}
             </ul>
@@ -55,13 +57,17 @@ export function PortfolioTransition() {
 export function SocialLinks() {
   return (
     <nav className="profile-socials" aria-label="社交平台">
-      <button className="social-link wechat-trigger" type="button" popoverTarget="wechat-contact-code" aria-label="微信二维码">
-        <img src={social.wechat.icon} alt="" width="19" height="19" loading="lazy" />
-        微信
-      </button>
-      <div className="wechat-code" id="wechat-contact-code" popover="auto">
-        <img src={social.wechat.qr} alt="扫一扫，添加我的微信" width="764" height="764" loading="lazy" />
-      </div>
+      {social.qrContacts.map(({ id, label, icon, qr, size }) => (
+        <div className="qr-contact" key={id} style={{ '--qr-anchor': `--${id}-button` }}>
+          <button className="social-link qr-trigger" type="button" popoverTarget={`${id}-contact-code`} aria-label={`${label}二维码`}>
+            <img src={icon} alt="" width="19" height="19" loading="lazy" />
+            {label}
+          </button>
+          <div className="contact-code" id={`${id}-contact-code`} popover="auto">
+            <img src={qr} alt={`扫一扫，添加我的${label}`} width={size} height={size} loading="lazy" />
+          </div>
+        </div>
+      ))}
       {social.links.map(({ label, icon, href }) => (
         <a className="social-link" key={label} href={href} target="_blank" rel="noopener noreferrer">
           <img src={icon} alt="" width="19" height="19" loading="lazy" />

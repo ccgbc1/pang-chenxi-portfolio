@@ -276,14 +276,14 @@ button:focus-visible, a:focus-visible {
   inset: 0 0 auto;
   display: grid;
   grid-auto-rows: 1fr;
-  height: clamp(184px, 34svh, 410px);
-  translate: 0 -48%;
-  mask-image: linear-gradient(to bottom, transparent, #000 19%);
+  height: clamp(150px, 24svh, 302px);
+  translate: 0 -50%;
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
   pointer-events: none;
 }
 
 .hero-dots span {
-  background: radial-gradient(circle, #b9cfdd var(--dot-radius), transparent calc(var(--dot-radius) + .42px)) center / 9px 100%;
+  background: radial-gradient(circle, #c3d8e6 var(--dot-radius), transparent calc(var(--dot-radius) + .45px)) center / 9px 100%;
 }
 
 .section-heading {
@@ -558,6 +558,8 @@ button:focus-visible, a:focus-visible {
 .image-tile img { width: 100%; height: 100%; object-fit: cover; transition: scale 250ms ease; }
 .image-tile:hover img { scale: 1.035; }
 .scene-stills .image-tile { aspect-ratio: 16 / 9; border-radius: clamp(5px, .55vw, 9px); }
+.scene-stills .image-tile > img { scale: 1.04; }
+.scene-stills .image-tile:hover > img { scale: 1.075; }
 .scene-stills .image-tile:focus-visible { outline-offset: -3px; }
 .asset-section {
   margin-top: clamp(32px, 5.4vw, 77px);
@@ -657,18 +659,30 @@ button:focus-visible, a:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-width: 130px;
-  color: #d5dfe4;
+  flex: 0 0 186px;
+  color: #d8e2e8;
   font-size: .875rem;
   font-weight: 560;
   white-space: nowrap;
 }
 
-.tool-mark { width: 31px; height: 31px; object-fit: contain; flex: 0 0 auto; }
-.tool-mark[data-tone="light"] { filter: invert(1); }
-.tool-mark[data-tone="on-white"] { border-radius: 7px; background: #fff; }
-.tool-loop-item[data-wordmark] .tool-mark { width: 104px; }
-.tool-loop-item[data-wordmark] .tool-mark[data-tone="on-white"] { width: 43px; height: 43px; padding: 3px; }
+.tool-mark-frame {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border: 1px solid #e2edf22b;
+  border-radius: 9px;
+  background: #111a1eb3;
+}
+
+.tool-mark {
+  width: 23px;
+  height: 23px;
+  background: currentColor;
+  mask: var(--tool-mark) center / contain no-repeat;
+}
 
 .photography { padding-block-start: clamp(34px, 4.1vw, 70px); }
 
@@ -826,6 +840,7 @@ html:has(.lightbox[open]) .lightbox > img { cursor: auto !important; }
 .profile-socials {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 9px;
   padding-block: 15px;
   border-top: 1px solid var(--line);
@@ -847,10 +862,12 @@ html:has(.lightbox[open]) .lightbox > img { cursor: auto !important; }
   cursor: pointer;
 }
 
-.social-link:hover, .wechat-trigger:has(+ :popover-open) { border-color: #ffffff8a; background: #243036; }
+.social-link:hover, .qr-trigger:has(+ :popover-open) { border-color: #ffffff8a; background: #243036; }
 .social-link img { object-fit: contain; filter: invert(1); }
 
-.wechat-code {
+.qr-contact { display: flex; }
+
+.contact-code {
   width: min(216px, calc(100vw - 36px));
   padding: 0;
   overflow: hidden;
@@ -860,12 +877,12 @@ html:has(.lightbox[open]) .lightbox > img { cursor: auto !important; }
   box-shadow: 0 12px 54px #0009;
 }
 
-.wechat-code img { width: 100%; height: auto; }
+.contact-code img { width: 100%; height: auto; }
 
 @supports (bottom: anchor(top)) {
-  .wechat-trigger { anchor-name: --wechat-button; }
-  .wechat-code {
-    position-anchor: --wechat-button;
+  .qr-trigger { anchor-name: var(--qr-anchor); }
+  .contact-code {
+    position-anchor: var(--qr-anchor);
     inset: auto;
     left: anchor(left);
     bottom: calc(anchor(top) + 12px);

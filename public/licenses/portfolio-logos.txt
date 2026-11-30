@@ -1,5 +1,7 @@
 Software and social platform logo sources
 
+The tool strip displays one-color versions of these marks.
+
 Substance 3D Painter, Premiere Pro and Photoshop are official Adobe application icons.
 https://www.adobe.com/products/substance3d/apps/painter.html
 https://www.adobe.com/products/premiere.html
@@ -25,6 +27,10 @@ https://help.openai.com/en/articles/20001723-using-the-new-experience-in-the-cha
 Unreal Engine, Epic Games, WeChat, Xiaohongshu and Bilibili vectors come from Simple Icons 16.39.0.
 The Simple Icons SVG project uses CC0 1.0 Universal.
 https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+
+The QQ icon comes from Font Awesome Free 6.7.2 by Fonticons, Inc. The original vector is served in white.
+https://fontawesome.com/icons/qq?f=brands&s=solid
+https://creativecommons.org/licenses/by/4.0/
 
 The Blender Foundation wordmark comes from Devicon 2.18.0.
 https://www.blender.org/about/logo/
