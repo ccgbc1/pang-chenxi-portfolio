@@ -103,6 +103,7 @@ export const photographs = [
   art('green-ridges', '日光斜照起伏的绿色丘陵'),
   art('snow-mountain-and-tree', '阳光透过树梢照向雪山'),
   cloudedSummit,
+  art('snow-mountain-panorama', '蓝天和云层下的连绵雪山全景'),
   art('forest-waterfall', '林间瀑布冲过青苔覆盖的岩石'),
   art('afterglow-beacon', '晚霞下海岸礁石上的红色航标'),
   art('sunset-tide', '夕照里沿海岸礁石流动的白浪'),
