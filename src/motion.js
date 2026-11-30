@@ -109,11 +109,8 @@ export function usePortfolioMotion(rootRef) {
       enter(work, root.querySelectorAll('.scene-tabs button'), .46, {
         xPercent: 11, y: 3, scale: .78, stagger: .065,
       })
-      enter(work, root.querySelector('.scene-carousel'), .68, {
-        xPercent: -4.5, y: 86, scale: .83, duration: 1.52,
-      })
-      enter(work, root.querySelector('.scene-details'), .84, {
-        xPercent: -10, y: 29, scale: .94, duration: 1.24,
+      enter(work, root.querySelector('.scene-feature'), .68, {
+        xPercent: -4, y: 76, scale: .87, duration: 1.52,
       })
 
       sectionEntrance(root.querySelector('#photo-title'))
@@ -121,7 +118,7 @@ export function usePortfolioMotion(rootRef) {
       enter(about, root.querySelectorAll('.about-inner > img, .about-copy, .skill-list li'), .62, { stagger: .09 })
 
       const contact = sectionEntrance(root.querySelector('#contact-title'))
-      enter(contact, root.querySelectorAll('.email-row'), .65, { stagger: .14 })
+      enter(contact, root.querySelectorAll('.email-row, .profile-socials'), .65, { stagger: .14 })
       return cleanOpening
     })
 

@@ -3,6 +3,7 @@ import GradualBlur from './GradualBlur.jsx'
 import Work, { Photography } from './Gallery.jsx'
 import { usePortfolioMotion } from './motion.js'
 import PillNav from './PillNav.jsx'
+import { PortfolioTransition, SocialLinks } from './PortfolioExtras.jsx'
 import Prism from './Prism.jsx'
 import ScrollFloat from './ScrollFloat.jsx'
 import SectionHeading from './SectionHeading.jsx'
@@ -292,6 +293,7 @@ function Contact() {
           <SectionHeading id="contact-title" title="CONTACT" label="联系我" />
           <div className="contact-details">
             {profile.emails.map((email) => <EmailRow email={email} key={email.address} />)}
+            <SocialLinks />
           </div>
         </div>
         <div className="contact-footer">
@@ -347,6 +349,7 @@ export default function App() {
             />
           </div>
           <Work />
+          <PortfolioTransition />
           <Photography />
           <About />
         </div>

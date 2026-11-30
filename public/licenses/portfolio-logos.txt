@@ -1,0 +1,52 @@
+Software and social platform logo sources
+
+Substance 3D Painter, Premiere Pro and Photoshop are official Adobe application icons.
+https://www.adobe.com/products/substance3d/apps/painter.html
+https://www.adobe.com/products/premiere.html
+https://www.adobe.com/products/photoshop.html
+
+RizomUV uses the icon published by Rizom-Lab.
+https://www.rizomuv.com/writing-and-branding-guidelines/
+
+3ds Max uses the full Autodesk product icon.
+https://www.autodesk.com/products/3ds-max/overview
+
+SpeedTree uses the white wordmark from the product documentation.
+https://docs9.speedtree.com/modeler/doku.php?id=start
+
+Eagle, ZBrush and Marmoset Toolbag use the icons published by their makers.
+https://eagle.cool/
+https://www.maxon.net/en/zbrush
+https://marmoset.co/
+
+ChatGPT uses the official app icon published by OpenAI.
+https://help.openai.com/en/articles/20001723-using-the-new-experience-in-the-chatgpt-mobile-app
+
+Unreal Engine, Epic Games, WeChat, Xiaohongshu and Bilibili vectors come from Simple Icons 16.39.0.
+The Simple Icons SVG project uses CC0 1.0 Universal.
+https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+
+The Blender Foundation wordmark comes from Devicon 2.18.0.
+https://www.blender.org/about/logo/
+https://github.com/devicons/devicon
+
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

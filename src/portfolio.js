@@ -42,6 +42,30 @@ export const heroMedia = {
   clipSeconds: 3.8,
 }
 
+export const toolLogos = [
+  { name: 'Substance 3D Painter', file: 'substance-painter.svg' },
+  { name: 'Unreal Engine', file: 'unreal-engine.svg', tone: 'light' },
+  { name: 'Premiere Pro', file: 'premiere-pro.svg' },
+  { name: 'RizomUV', file: 'rizomuv.png' },
+  { name: '3ds Max', file: '3ds-max.svg' },
+  { name: 'SpeedTree', file: 'speedtree.png', wordmark: true },
+  { name: 'Eagle', file: 'eagle.png' },
+  { name: 'ZBrush', file: 'zbrush.svg' },
+  { name: 'Photoshop', file: 'photoshop.svg' },
+  { name: 'ChatGPT', file: 'chatgpt.png', tone: 'on-white' },
+  { name: 'Epic Games', file: 'epic-games.svg', tone: 'light' },
+  { name: 'Blender', file: 'blender.svg', wordmark: true, tone: 'on-white' },
+  { name: 'Marmoset Toolbag', file: 'marmoset.webp' },
+].map(({ file, ...logo }) => ({ ...logo, src: media(`tools/${file}`) }))
+
+export const social = {
+  wechat: { icon: media('social/wechat.svg'), qr: media('social/wechat-qr.png') },
+  links: [
+    { label: '小红书', icon: media('social/xiaohongshu.svg'), href: 'https://www.xiaohongshu.com/user/profile/613b0b10000000001f03ecbd' },
+    { label: '哔哩哔哩', icon: media('social/bilibili.svg'), href: 'https://space.bilibili.com/321593651' },
+  ],
+}
+
 const cloudedSummit = art('clouded-summit', '露出层层云雾的雪峰')
 export const contactBackdrop = cloudedSummit.full
 
@@ -54,8 +78,8 @@ export const scenes = [
     productionTime: '4 周',
     notes: [
       { label: '场景定位', text: '藏在山野林间的一处隐秘遗迹。' },
-      { label: '空间动线', text: '河边 → 村庄 → 洞穴 → 寺庙，四个核心场景依次递进。' },
-      { label: '参考与资产', text: '参考 AI 场景概念图，部分植被和寺庙建筑构件为自制资产。' },
+      { label: '四处核心场景', text: '河边 → 村庄 → 洞穴 → 寺庙' },
+      { label: '参考与资产', text: '参考 AI 场景概念图，自制部分植被与寺庙构件。' },
     ],
     images: [
       art('temple-entrance', '雾中亮灯的寺庙山门与前院'),

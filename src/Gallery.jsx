@@ -4,6 +4,14 @@ import SectionHeading from './SectionHeading.jsx'
 import { PortfolioButton } from './SpecularButton.jsx'
 import { modelAssetOverview, photographs, sceneLink, scenes } from './portfolio.js'
 
+const heroDotRows = Array.from({ length: 31 }, (_, row) => {
+  const strength = 1 - row / 30
+  return {
+    '--dot-radius': `${(.34 + 1.33 * strength).toFixed(2)}px`,
+    opacity: (.62 * strength ** 1.45).toFixed(3),
+  }
+})
+
 function Lightbox({ images, index, onSelect, onClose }) {
   const dialogRef = useRef(null)
   const pointerStart = useRef(null)
@@ -194,7 +202,7 @@ function ScenePlayer({ scene }) {
 
 function SceneDetails({ scene }) {
   return (
-    <section className="scene-details" aria-labelledby="scene-title">
+    <section className="scene-details" aria-labelledby="scene-title" tabIndex={0}>
       <div className="scene-details-heading">
         <p className="scene-details-label">制作说明</p>
         <h3 id="scene-title" aria-live="polite">{scene.title}</h3>
@@ -350,6 +358,9 @@ export default function Work() {
 
   return (
     <section className="section work" id="work" aria-labelledby="work-title">
+      <div className="hero-dots" aria-hidden="true">
+        {heroDotRows.map((style) => <span key={style['--dot-radius']} style={style} />)}
+      </div>
       <div className="frame">
         <SectionHeading id="work-title" title="SCENE WORK" label="场景作品" />
         <div className="scene-tabs" ref={tabsRef} role="group" aria-label="选择场景">
