@@ -32,7 +32,7 @@ function LogoLoop({ logos }) {
               {logos.map(({ name, src }) => (
                 <li key={name} className="tool-loop-item">
                   <span className="tool-mark-frame" aria-hidden="true">
-                    <span className="tool-mark" style={{ '--tool-mark': `url("${src}")` }} />
+                    <img className="tool-mark" src={src} alt="" loading="lazy" decoding="async" />
                   </span>
                   <span>{name}</span>
                 </li>

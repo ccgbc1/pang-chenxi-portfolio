@@ -637,7 +637,7 @@ button:focus-visible, a:focus-visible {
   --tool-gap: clamp(20px, 2.2vw, 38px);
   display: flex;
   width: max-content;
-  animation: tools-across 52s linear infinite paused;
+  animation: tools-across 64s linear infinite paused;
 }
 
 @keyframes tools-across { to { transform: translateX(-50%); } }
@@ -680,9 +680,11 @@ button:focus-visible, a:focus-visible {
 .tool-mark {
   width: 23px;
   height: 23px;
-  background: currentColor;
-  mask: var(--tool-mark) center / contain no-repeat;
+  object-fit: contain;
+  opacity: .88;
 }
+
+.tool-mark[src$=".svg"] { filter: invert(1); }
 
 .photography { padding-block-start: clamp(34px, 4.1vw, 70px); }
 
