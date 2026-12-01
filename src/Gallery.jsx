@@ -99,6 +99,8 @@ function ImageCollection({ className, label, images }) {
   )
 }
 
+const hlsMimeType = 'application/vnd.apple.mpegurl'
+
 function ScenePlayer({ scene }) {
   const videoRef = useRef(null)
   const [started, setStarted] = useState(false)
@@ -117,10 +119,28 @@ function ScenePlayer({ scene }) {
       if (!disposed) setFailed(true)
     }
 
+    const startStreamPlayback = () => {
+      video.play().catch((error) => {
+        if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') fail()
+      }).finally(() => {
+        if (!disposed) setStreamReady(true)
+      })
+    }
+
+    const playNativeStream = () => {
+      if (disposed) return
+      if (!video.canPlayType(hlsMimeType)) {
+        fail()
+        return
+      }
+      video.src = scene.video.src
+      startStreamPlayback()
+    }
+
     import('hls.js/light').then(({ default: Hls }) => {
       if (disposed) return
       if (!Hls.isSupported()) {
-        fail()
+        playNativeStream()
         return
       }
 
@@ -130,16 +150,14 @@ function ScenePlayer({ scene }) {
         player.stopLoad()
         fail()
       })
-      player.on(Hls.Events.MANIFEST_PARSED, () => {
-        video.play().catch((error) => {
-          if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') fail()
-        }).finally(() => {
-          if (!disposed) setStreamReady(true)
-        })
-      })
+      player.on(Hls.Events.MANIFEST_PARSED, startStreamPlayback)
       player.loadSource(scene.video.src)
       player.attachMedia(video)
-    }).catch(fail)
+    }).catch(() => {
+      player?.destroy()
+      player = undefined
+      playNativeStream()
+    })
 
     return () => {
       disposed = true
@@ -150,7 +168,7 @@ function ScenePlayer({ scene }) {
   function playScene() {
     const video = videoRef.current
     if (__PORTFOLIO_STREAM_FILMS__ && !video.getAttribute('src')) {
-      if (!video.canPlayType('application/vnd.apple.mpegurl')) {
+      if (typeof MediaSource !== 'undefined' || !video.canPlayType(hlsMimeType)) {
         setStreamRequested(true)
         return
       }
