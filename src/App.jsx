@@ -349,6 +349,7 @@ export default function App() {
               dpr={1}
             />
           </div>
+          <div className="portfolio-rule frame" aria-hidden="true" />
           <Work />
           <PortfolioTransition />
           <Photography />
