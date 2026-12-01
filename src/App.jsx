@@ -328,7 +328,7 @@ export default function App() {
       />
       <a className="skip-link" href="#main-content">跳到正文</a>
       <Header />
-      <main id="main-content">
+      <main id="main-content" style={{ '--transition-grain': `url("${heroMedia.transitionGrain}")` }}>
         <Hero />
         <div className="portfolio-content">
           <div className="portfolio-prism" aria-hidden="true">

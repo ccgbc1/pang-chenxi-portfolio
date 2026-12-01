@@ -38,25 +38,26 @@ export const profile = {
 export const heroMedia = {
   poster: poster('hero-reel'),
   video: media('films/hero-reel.mp4'),
+  transitionGrain: media('transition-grain.png'),
   clips: ['wuxian', 'rift', 'ginkgo-courtyard', 'stranded', 'cyberhouse'],
   clipSeconds: 3.8,
 }
 
 export const toolLogos = [
-  ['Substance 3D Painter', 'marks/substance-painter.svg'],
-  ['Unreal Engine', 'unreal-engine.svg'],
-  ['Premiere Pro', 'marks/premiere-pro.svg'],
-  ['RizomUV', 'marks/rizomuv.png'],
-  ['3ds Max', 'marks/3ds-max.svg'],
-  ['SpeedTree', 'marks/speedtree.png'],
-  ['Eagle', 'marks/eagle.png'],
-  ['ZBrush', 'marks/zbrush.svg'],
-  ['Photoshop', 'marks/photoshop.svg'],
-  ['ChatGPT', 'marks/chatgpt.png'],
-  ['Epic Games', 'epic-games.svg'],
-  ['Blender', 'marks/blender.svg'],
-  ['Marmoset Toolbag', 'marks/marmoset.png'],
-].map(([name, file]) => ({ name, src: media(`tools/${file}`) }))
+  { name: 'Substance 3D Painter', file: 'substance-painter.svg' },
+  { name: 'Unreal Engine', file: 'unreal-engine.svg', tone: 'light' },
+  { name: 'Premiere Pro', file: 'premiere-pro.svg' },
+  { name: 'RizomUV', file: 'rizomuv.png' },
+  { name: '3ds Max', file: '3ds-max.svg' },
+  { name: 'SpeedTree', file: 'speedtree.png', wordmark: true },
+  { name: 'Eagle', file: 'eagle.png' },
+  { name: 'ZBrush', file: 'zbrush.svg' },
+  { name: 'Photoshop', file: 'photoshop.svg' },
+  { name: 'ChatGPT', file: 'chatgpt.png', tone: 'on-white' },
+  { name: 'Epic Games', file: 'epic-games.svg', tone: 'light' },
+  { name: 'Blender', file: 'blender.svg', wordmark: true, tone: 'on-white' },
+  { name: 'Marmoset Toolbag', file: 'marmoset.webp' },
+].map(({ file, ...logo }) => ({ ...logo, src: media(`tools/${file}`) }))
 
 export const social = {
   qrContacts: [

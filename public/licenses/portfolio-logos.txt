@@ -1,7 +1,5 @@
 Software and social platform logo sources
 
-The tool strip displays one-color versions of these marks.
-
 Substance 3D Painter, Premiere Pro and Photoshop are official Adobe application icons.
 https://www.adobe.com/products/substance3d/apps/painter.html
 https://www.adobe.com/products/premiere.html

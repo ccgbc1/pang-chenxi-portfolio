@@ -29,12 +29,10 @@ function LogoLoop({ logos }) {
         <div className="tool-loop-track">
           {[false, true].map((duplicate) => (
             <ul key={String(duplicate)} className="tool-loop-list" aria-hidden={duplicate || undefined}>
-              {logos.map(({ name, src }) => (
-                <li key={name} className="tool-loop-item">
-                  <span className="tool-mark-frame" aria-hidden="true">
-                    <img className="tool-mark" src={src} alt="" loading="lazy" decoding="async" />
-                  </span>
-                  <span>{name}</span>
+              {logos.map(({ name, src, wordmark, tone }) => (
+                <li key={name} className="tool-loop-item" data-wordmark={wordmark || undefined}>
+                  <img className="tool-mark" data-tone={tone} src={src} alt="" loading="lazy" decoding="async" />
+                  <span className={wordmark ? 'sr-only' : undefined}>{name}</span>
                 </li>
               ))}
             </ul>

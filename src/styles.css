@@ -120,11 +120,12 @@ button:focus-visible, a:focus-visible {
 .portfolio-button.hero-action { min-height: 48px; }
 .hero-action-slot { width: fit-content; }
 
+#main-content { isolation: isolate; }
+
 .hero {
   min-height: 100svh;
   display: grid;
   position: relative;
-  isolation: isolate;
   background: var(--ink);
   overflow: hidden;
 }
@@ -136,33 +137,31 @@ button:focus-visible, a:focus-visible {
   height: 100%;
 }
 
-.hero-scene { z-index: -2; }
+.hero-scene { z-index: 0; }
 .hero-poster, .hero-video { object-fit: cover; object-position: 58% center; }
 .hero-video[hidden] { display: none; }
 
 .hero-shade {
-  z-index: -1;
+  z-index: 1;
   background:
     linear-gradient(90deg, #080c0eb5 0%, #080c0e65 34%, #080c0e03 70%),
     linear-gradient(180deg, #080c0eb4, transparent 26%);
 }
 
-.hero::after,
-.portfolio-content::before,
 .portfolio-content::after {
   content: "";
   position: absolute;
   z-index: -1;
   inset-inline: 0;
+  bottom: 0;
   height: var(--section-fade-size);
   background: linear-gradient(to top, var(--section-fade-stops));
   pointer-events: none;
 }
 
-.hero::after,
-.portfolio-content::after { bottom: 0; }
-
 .hero-inner {
+  position: relative;
+  z-index: 3;
   display: grid;
   grid-template-rows: 1fr auto;
   padding-top: var(--header-height);
@@ -235,14 +234,34 @@ button:focus-visible, a:focus-visible {
 }
 
 .portfolio-content {
+  --transition-rise: clamp(164px, 32svh, 350px);
+  --transition-depth: clamp(236px, 43svh, 490px);
   position: relative;
-  isolation: isolate;
+  z-index: 2;
   background: var(--ink);
 }
 
 .portfolio-content::before {
-  top: 0;
-  background: linear-gradient(to bottom, var(--section-fade-stops));
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  top: calc(-1 * var(--transition-rise));
+  height: calc(var(--transition-rise) + var(--transition-depth));
+  pointer-events: none;
+  background:
+    var(--transition-grain) left top / 192px 192px repeat,
+    radial-gradient(ellipse 82% 77% at 54% 43%, #533526, #382722 61%, #17181a 100%);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #0003 calc(var(--transition-rise) * .38),
+    #000c calc(var(--transition-rise) * .79),
+    #000 calc(var(--transition-rise) - 8px),
+    #000 calc(var(--transition-rise) + 26px),
+    #0008 calc(var(--transition-rise) + var(--transition-depth) * .59),
+    transparent
+  );
 }
 
 .portfolio-prism {
@@ -269,22 +288,6 @@ button:focus-visible, a:focus-visible {
 
 .section { padding-block: clamp(48px, 6.15vw, 108px); }
 .work { position: relative; isolation: isolate; padding-block-end: clamp(32px, 4.2vw, 70px); }
-
-.hero-dots {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
-  display: grid;
-  grid-auto-rows: 1fr;
-  height: clamp(150px, 24svh, 302px);
-  translate: 0 -50%;
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  pointer-events: none;
-}
-
-.hero-dots span {
-  background: radial-gradient(circle, #c3d8e6 var(--dot-radius), transparent calc(var(--dot-radius) + .45px)) center / 9px 100%;
-}
 
 .section-heading {
   display: grid;
@@ -637,7 +640,7 @@ button:focus-visible, a:focus-visible {
   --tool-gap: clamp(20px, 2.2vw, 38px);
   display: flex;
   width: max-content;
-  animation: tools-across 64s linear infinite paused;
+  animation: tools-across 52s linear infinite paused;
 }
 
 @keyframes tools-across { to { transform: translateX(-50%); } }
@@ -659,32 +662,18 @@ button:focus-visible, a:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: 0 0 186px;
-  color: #d8e2e8;
+  min-width: 130px;
+  color: #d5dfe4;
   font-size: .875rem;
   font-weight: 560;
   white-space: nowrap;
 }
 
-.tool-mark-frame {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 auto;
-  border: 1px solid #e2edf22b;
-  border-radius: 9px;
-  background: #111a1eb3;
-}
-
-.tool-mark {
-  width: 23px;
-  height: 23px;
-  object-fit: contain;
-  opacity: .88;
-}
-
-.tool-mark[src$=".svg"] { filter: invert(1); }
+.tool-mark { width: 31px; height: 31px; object-fit: contain; flex: 0 0 auto; }
+.tool-mark[data-tone="light"] { filter: invert(1); }
+.tool-mark[data-tone="on-white"] { border-radius: 7px; background: #fff; }
+.tool-loop-item[data-wordmark] .tool-mark { width: 104px; }
+.tool-loop-item[data-wordmark] .tool-mark[data-tone="on-white"] { width: 43px; height: 43px; padding: 3px; }
 
 .photography { padding-block-start: clamp(34px, 4.1vw, 70px); }
 
