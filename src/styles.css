@@ -234,8 +234,8 @@ button:focus-visible, a:focus-visible {
 }
 
 .portfolio-content {
-  --transition-rise: clamp(164px, 32svh, 350px);
-  --transition-depth: clamp(236px, 43svh, 490px);
+  --transition-rise: clamp(126px, 24svh, 260px);
+  --transition-depth: clamp(176px, 33svh, 360px);
   position: relative;
   z-index: 2;
   background: var(--ink);
@@ -249,19 +249,19 @@ button:focus-visible, a:focus-visible {
   top: calc(-1 * var(--transition-rise));
   height: calc(var(--transition-rise) + var(--transition-depth));
   pointer-events: none;
-  /* Two aligned layers reinforce the grain while the blend keeps the slate hue. */
+  /* The soft-light layer adds a little contrast under the main grain layer. */
   background:
-    var(--transition-grain) left top / 216px 216px repeat,
-    var(--transition-grain) left top / 216px 216px repeat,
+    var(--transition-grain) left top / 152px 152px repeat,
+    var(--transition-grain) left top / 152px 152px repeat,
     radial-gradient(ellipse 82% 77% at 54% 43%, #303f4d, #23323e 61%, #121b22 100%);
-  background-blend-mode: luminosity, luminosity, normal;
+  background-blend-mode: luminosity, soft-light, normal;
   mask-image: linear-gradient(
     to bottom,
     transparent,
     #0003 calc(var(--transition-rise) * .38),
     #000c calc(var(--transition-rise) * .79),
-    #000 calc(var(--transition-rise) - 8px),
-    #000 calc(var(--transition-rise) + 26px),
+    #000 calc(var(--transition-rise) - 6px),
+    #000 calc(var(--transition-rise) + 20px),
     #0008 calc(var(--transition-rise) + var(--transition-depth) * .59),
     transparent
   );
