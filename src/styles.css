@@ -249,9 +249,12 @@ button:focus-visible, a:focus-visible {
   top: calc(-1 * var(--transition-rise));
   height: calc(var(--transition-rise) + var(--transition-depth));
   pointer-events: none;
+  /* Two aligned layers reinforce the grain while the blend keeps the slate hue. */
   background:
-    var(--transition-grain) left top / 192px 192px repeat,
-    radial-gradient(ellipse 82% 77% at 54% 43%, #533526, #382722 61%, #17181a 100%);
+    var(--transition-grain) left top / 216px 216px repeat,
+    var(--transition-grain) left top / 216px 216px repeat,
+    radial-gradient(ellipse 82% 77% at 54% 43%, #303f4d, #23323e 61%, #121b22 100%);
+  background-blend-mode: luminosity, luminosity, normal;
   mask-image: linear-gradient(
     to bottom,
     transparent,
