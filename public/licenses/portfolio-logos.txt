@@ -22,7 +22,7 @@ https://marmoset.co/
 ChatGPT uses the official app icon published by OpenAI.
 https://help.openai.com/en/articles/20001723-using-the-new-experience-in-the-chatgpt-mobile-app
 
-Unreal Engine, Epic Games, WeChat, Xiaohongshu and Bilibili vectors come from Simple Icons 16.39.0.
+Unreal Engine, Epic Games, WeChat, Xiaohongshu, Bilibili and ArtStation vectors come from Simple Icons 16.39.0.
 The Simple Icons SVG project uses CC0 1.0 Universal.
 https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
 

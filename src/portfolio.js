@@ -66,6 +66,7 @@ export const social = {
   links: [
     { label: '小红书', icon: media('social/xiaohongshu.svg'), href: 'https://www.xiaohongshu.com/user/profile/613b0b10000000001f03ecbd' },
     { label: '哔哩哔哩', icon: media('social/bilibili.svg'), href: 'https://space.bilibili.com/321593651' },
+    { label: 'ArtStation', icon: media('social/artstation.svg'), href: 'https://www.artstation.com/cicx' },
   ],
 }
 
