@@ -307,7 +307,6 @@ function Contact() {
 
 export default function App() {
   const rootRef = useRef(null)
-  const transitionGrainUrl = new URL(heroMedia.transitionGrain, document.baseURI).href
   usePortfolioMotion(rootRef)
 
   return (
@@ -329,7 +328,7 @@ export default function App() {
       />
       <a className="skip-link" href="#main-content">跳到正文</a>
       <Header />
-      <main id="main-content" style={{ '--transition-grain': `url("${transitionGrainUrl}")` }}>
+      <main id="main-content">
         <Hero />
         <div className="portfolio-content">
           <div className="portfolio-prism" aria-hidden="true">
@@ -349,7 +348,6 @@ export default function App() {
               dpr={1}
             />
           </div>
-          <div className="portfolio-rule frame" aria-hidden="true" />
           <Work />
           <PortfolioTransition />
           <Photography />

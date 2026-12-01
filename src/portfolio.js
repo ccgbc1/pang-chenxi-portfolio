@@ -38,7 +38,6 @@ export const profile = {
 export const heroMedia = {
   poster: poster('hero-reel'),
   video: media('films/hero-reel.mp4'),
-  transitionGrain: media('transition-grain.png'),
   clips: ['wuxian', 'rift', 'ginkgo-courtyard', 'stranded', 'cyberhouse'],
   clipSeconds: 3.8,
 }
