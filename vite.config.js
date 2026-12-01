@@ -44,26 +44,36 @@ function checkMedia(streamFilms) {
   }
 }
 
-function offlinePreview() {
+function portfolioHtml(streamFilms) {
   return {
-    name: 'portfolio-offline-preview',
+    name: 'portfolio-html',
     apply: 'build',
     generateBundle: {
       order: 'post',
       handler(_options, bundle) {
-        const html = String(bundle['index.html'].source)
-          .replace(/<script\b[^>]*\bsrc="\.\/([^"]+\.js)"[^>]*><\/script>/g, (_tag, path) => {
-            const chunk = bundle[path]
-            if (chunk.imports.length || chunk.dynamicImports.length) {
-              throw new Error('The offline preview needs a single JavaScript bundle.')
-            }
-            return '<script type="module">' + chunk.code.replace(/<\/script/gi, '<\\/script') + '</script>'
-          })
+        const page = bundle['index.html']
+        const source = String(page.source)
+        const entryTag = source.match(/<script\b[^>]*\bsrc="\.\/([^"]+\.js)"[^>]*><\/script>/)
+        const entry = entryTag && bundle[entryTag[1]]
+        if (entry?.type !== 'chunk' || entry.imports.length) {
+          throw new Error('The portfolio page needs a single startup bundle.')
+        }
+        if (streamFilms ? entry.fileName.includes('/') : entry.dynamicImports.length > 0) {
+          throw new Error('The portfolio startup bundle has incompatible dependency paths.')
+        }
+
+        const html = source
+          .replace(entryTag[0], () => '<script type="module">' + entry.code.replace(/<\/script/gi, '<\\/script') + '</script>')
           .replace(/<link rel="stylesheet"[^>]*\bhref="\.\/([^"]+\.css)"[^>]*>/g, (_tag, path) => {
             const css = Buffer.from(bundle[path].source).toString('utf8')
             return '<style>' + css.replace(/<\/style/gi, '<\\/style') + '</style>'
           })
-        this.emitFile({ type: 'asset', fileName: '打开作品集.html', source: html })
+
+        if (streamFilms) {
+          page.source = html
+        } else {
+          this.emitFile({ type: 'asset', fileName: '打开作品集.html', source: html })
+        }
       },
     },
   }
@@ -76,6 +86,8 @@ export default defineConfig(({ command }) => {
   return {
     base: './',
     define: { __PORTFOLIO_STREAM_FILMS__: JSON.stringify(streamFilms) },
-    plugins: streamFilms ? [react()] : [react(), offlinePreview()],
+    plugins: [react(), portfolioHtml(streamFilms)],
+    // The inlined entry resolves lazy chunks relative to the HTML file.
+    build: streamFilms ? { rolldownOptions: { output: { entryFileNames: '[name]-[hash].js' } } } : undefined,
   }
 })
