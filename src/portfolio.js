@@ -89,6 +89,7 @@ export const scenes = [
       art('temple-entrance', '雾中亮灯的寺庙山门与前院'),
       art('ancient-tree-courtyard', '古树下的石阶通往林雾中的寺院'),
       art('misty-pond', '雾带掠过池面，古树从水岸探向远处的灯光'),
+      art('wuxian-village-path', '石灯照亮古树与竹林间通往村落的小路'),
       art('misty-shrine', '林间石路和山崖下的古建筑'),
       art('torchlight-passage', '火光照出石壁，狭长山道通往林雾'),
       art('stone-pagoda', '树根、石塔与掩映在后方的建筑'),
