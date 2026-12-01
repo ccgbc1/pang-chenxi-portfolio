@@ -94,6 +94,11 @@ export const scenes = [
       art('torchlight-passage', '火光照出石壁，狭长山道通往林雾'),
       art('stone-pagoda', '树根、石塔与掩映在后方的建筑'),
       art('temple-in-mist', '从屋檐下望向林雾中的高塔'),
+      art('wuxian-bamboo-pond-path', '临水的竹径与雾中的木屋'),
+      art('wuxian-pagoda-arcade', '从挂灯的回廊望向雾中的塔院'),
+      art('wuxian-temple-stone-approach', '石板路通向雾中亮灯的寺庙'),
+      art('wuxian-bamboo-gate', '雾中的竹林小路与亮灯的木门'),
+      art('wuxian-temple-rooftops', '从屋顶俯瞰雾中的寺庙庭院'),
     ],
   },
   {

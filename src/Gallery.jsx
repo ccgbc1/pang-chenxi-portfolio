@@ -65,28 +65,141 @@ function Lightbox({ images, index, onSelect, onClose }) {
   )
 }
 
-function ImageCollection({ className, label, images }) {
+function ImageTiles({ images, onSelect, duplicate = false, preload = false }) {
+  return images.map((image, index) => (
+    <div key={image.thumb} className={image.panorama ? 'image-slot image-slot--panorama' : 'image-slot'}>
+      <button
+        className="image-tile"
+        style={{ '--image-crop-aspect': image.cropAspect }}
+        type="button"
+        onClick={() => onSelect(index)}
+        aria-label={`放大 ${image.alt}`}
+        tabIndex={duplicate ? -1 : undefined}
+        onMouseDown={duplicate ? (event) => event.preventDefault() : undefined}
+      >
+        <img
+          src={image.thumb}
+          alt=""
+          loading={preload ? 'eager' : 'lazy'}
+          decoding={preload ? 'auto' : 'async'}
+        />
+      </button>
+    </div>
+  ))
+}
+
+function ImageGrid({ className, label, images, onSelect }) {
   const gridRef = useRef(null)
-  const [selected, setSelected] = useState(null)
   useImageEntrances(gridRef, images)
 
   return (
-    <>
-      <div ref={gridRef} className={className} role="group" aria-label={label}>
-        {images.map((image, index) => (
-          <div key={image.thumb} className={image.panorama ? 'image-slot image-slot--panorama' : 'image-slot'}>
-            <button
-              className="image-tile"
-              style={{ '--image-crop-aspect': image.cropAspect }}
-              type="button"
-              onClick={() => setSelected(index)}
-              aria-label={`放大 ${image.alt}`}
-            >
-              <img src={image.thumb} alt="" loading="lazy" decoding="async" />
-            </button>
-          </div>
-        ))}
+    <div ref={gridRef} className={className} role="group" aria-label={label}>
+      <ImageTiles images={images} onSelect={onSelect} />
+    </div>
+  )
+}
+
+function LoopingStills({ label, images, onSelect, lightboxOpen }) {
+  const stripRef = useRef(null)
+  const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [keyboardFocused, setKeyboardFocused] = useState(false)
+  const [preload, setPreload] = useState(false)
+  const playing = !paused && !hovered && !keyboardFocused && !lightboxOpen
+
+  useEffect(() => {
+    if (!playing) return
+
+    const strip = stripRef.current
+    const firstGroup = strip.firstElementChild
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let visible = false
+    let cycleWidth = 0
+    let frame = 0
+    let offset = 0
+    let previousTime = null
+
+    function scroll(time) {
+      if (previousTime !== null) {
+        const elapsed = Math.min(time - previousTime, 50)
+        offset = (offset + elapsed * 40 / 1000) % cycleWidth
+        strip.scrollLeft = offset
+      }
+      previousTime = time
+      frame = requestAnimationFrame(scroll)
+    }
+
+    function updatePlayback() {
+      cancelAnimationFrame(frame)
+      if (!visible || reducedMotion.matches || cycleWidth <= strip.clientWidth) return
+      setPreload(true)
+      offset = strip.scrollLeft
+      previousTime = null
+      frame = requestAnimationFrame(scroll)
+    }
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      updatePlayback()
+    })
+    const size = new ResizeObserver(([entry]) => {
+      // The first group includes the trailing gap, so the second starts at the wrap point.
+      cycleWidth = entry.borderBoxSize?.[0]?.inlineSize ?? firstGroup.offsetWidth
+      updatePlayback()
+    })
+    visibility.observe(strip)
+    size.observe(firstGroup, { box: 'border-box' })
+    reducedMotion.addEventListener('change', updatePlayback)
+
+    return () => {
+      cancelAnimationFrame(frame)
+      visibility.disconnect()
+      size.disconnect()
+      reducedMotion.removeEventListener('change', updatePlayback)
+    }
+  }, [playing])
+
+  return (
+    <div className="scene-stills scene-stills--loop" role="group" aria-label={label}>
+      <button
+        className="scene-stills-toggle"
+        type="button"
+        aria-controls="scene-stills-strip"
+        aria-label={paused ? '继续滚动场景截图' : '暂停滚动场景截图'}
+        onClick={() => setPaused((value) => !value)}
+      >
+        <span className="playback-icon" data-playing={!paused} aria-hidden="true" />
+      </button>
+      <div
+        className="scene-stills-strip"
+        id="scene-stills-strip"
+        ref={stripRef}
+        onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(true) }}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={(event) => setKeyboardFocused(event.target.matches(':focus-visible'))}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocused(false)
+        }}
+      >
+        <div className="scene-stills-list">
+          <ImageTiles images={images} onSelect={onSelect} preload={preload} />
+        </div>
+        <div className="scene-stills-list" aria-hidden="true">
+          <ImageTiles images={images} onSelect={onSelect} duplicate preload={preload} />
+        </div>
       </div>
+    </div>
+  )
+}
+
+function ImageCollection({ className, label, images, autoScroll = false }) {
+  const [selected, setSelected] = useState(null)
+
+  return (
+    <>
+      {autoScroll
+        ? <LoopingStills label={label} images={images} onSelect={setSelected} lightboxOpen={selected !== null} />
+        : <ImageGrid className={className} label={label} images={images} onSelect={setSelected} />}
       {selected !== null && (
         <Lightbox
           images={images}
@@ -438,6 +551,7 @@ export default function Work() {
               className="scene-stills"
               label={`${scene.title} 作品截图`}
               images={scene.images}
+              autoScroll={scene.id === 'wuxian'}
             />
           </div>
         </div>

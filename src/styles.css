@@ -542,14 +542,43 @@ button:focus-visible, a:focus-visible {
 .scene-stills {
   --still-gap: clamp(8px, .8vw, 12px);
   grid-area: stills;
+  min-width: 0;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: clamp(104px, calc((100% - 6 * var(--still-gap)) / 7), 214px);
   gap: var(--still-gap);
   padding-bottom: 4px;
+}
+
+.scene-stills:not(.scene-stills--loop) {
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(104px, calc((100% - 6 * var(--still-gap)) / 7), 214px);
   overflow-x: auto;
   scrollbar-width: thin;
   scrollbar-color: #656e73 #111517;
+}
+
+.scene-stills--loop {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "strip toggle";
+  align-items: center;
+}
+
+.scene-stills-toggle { grid-area: toggle; }
+
+.scene-stills-strip {
+  grid-area: strip;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.scene-stills-list {
+  flex: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(104px, calc((100cqw - 6 * var(--still-gap)) / 7), 214px);
+  gap: var(--still-gap);
+  padding-inline-end: var(--still-gap);
 }
 
 .image-slot { min-width: 0; }
@@ -620,7 +649,7 @@ button:focus-visible, a:focus-visible {
 .tool-loop-heading { display: flex; align-items: center; gap: 9px; }
 .tool-loop-heading h3 { color: var(--muted); font-size: .8125rem; font-weight: 580; letter-spacing: .08em; }
 
-.tool-loop-toggle {
+.tool-loop-toggle, .scene-stills-toggle {
   display: grid;
   place-items: center;
   width: 34px;
@@ -633,8 +662,8 @@ button:focus-visible, a:focus-visible {
   cursor: pointer;
 }
 
-.tool-loop-toggle:hover { border-color: #ffffff85; }
-.tool-loop-toggle .playback-icon { scale: .66; }
+.tool-loop-toggle:hover, .scene-stills-toggle:hover { border-color: #ffffff85; }
+.tool-loop-toggle .playback-icon, .scene-stills-toggle .playback-icon { scale: .66; }
 
 .tool-loop-window {
   overflow: hidden;
@@ -976,6 +1005,15 @@ html:has(.lightbox[open]) .lightbox > img { cursor: auto !important; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+  .scene-stills--loop { grid-template-columns: minmax(0, 1fr); grid-template-areas: "strip"; }
+  .scene-stills-toggle, .scene-stills-list[aria-hidden="true"] { display: none; }
+  .scene-stills-strip { overflow: visible; }
+  .scene-stills-list {
+    width: 100%;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+    padding: 0;
+  }
   .tool-loop { grid-template-columns: minmax(0, 1fr); gap: 11px; }
   .tool-loop-toggle, .tool-loop-list[aria-hidden="true"] { display: none; }
   .tool-loop-window { mask-image: none; }
