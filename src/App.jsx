@@ -29,7 +29,7 @@ const navigationStyle = {
   '--pn-x': 'clamp(20px, 1vw, 24px)',
 }
 const prismColors = ['#91bbdc', '#596b9b', '#487288', '#b38a69']
-const heroTransitionColors = ['#120f17', '#12293d', '#288080', '#344b65', '#617f85']
+const heroTransitionColors = ['#0b0f10', '#121b22', '#23323e', '#303f4d', '#465762']
 
 function Header() {
   const headerRef = useRef(null)
