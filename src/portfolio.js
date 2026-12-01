@@ -48,13 +48,13 @@ export const toolLogos = [
   { name: 'Premiere Pro', file: 'premiere-pro.svg' },
   { name: 'RizomUV', file: 'rizomuv.png' },
   { name: '3ds Max', file: '3ds-max.svg' },
-  { name: 'SpeedTree', file: 'speedtree.png', wordmark: true },
+  { name: 'SpeedTree', file: 'marks/speedtree.png' },
   { name: 'Eagle', file: 'eagle.png' },
   { name: 'ZBrush', file: 'zbrush.svg' },
   { name: 'Photoshop', file: 'photoshop.svg' },
   { name: 'ChatGPT', file: 'chatgpt.png', tone: 'on-white' },
   { name: 'Epic Games', file: 'epic-games.svg', tone: 'light' },
-  { name: 'Blender', file: 'blender.svg', wordmark: true, tone: 'on-white' },
+  { name: 'Blender', file: 'blender-app.svg' },
   { name: 'Marmoset Toolbag', file: 'marmoset.webp' },
 ].map(({ file, ...logo }) => ({ ...logo, src: media(`tools/${file}`) }))
 

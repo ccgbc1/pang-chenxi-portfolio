@@ -644,7 +644,7 @@ button:focus-visible, a:focus-visible {
 }
 
 .tool-loop-track {
-  --tool-gap: clamp(20px, 2.2vw, 38px);
+  --tool-gap: clamp(15px, 1.35vw, 24px);
   display: flex;
   width: max-content;
   animation: tools-across 52s linear infinite paused;
@@ -657,7 +657,10 @@ button:focus-visible, a:focus-visible {
 }
 
 .tool-loop-list {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  flex: none;
   align-items: center;
   gap: var(--tool-gap);
   margin: 0;
@@ -679,8 +682,6 @@ button:focus-visible, a:focus-visible {
 .tool-mark { width: 31px; height: 31px; object-fit: contain; flex: 0 0 auto; }
 .tool-mark[data-tone="light"] { filter: invert(1); }
 .tool-mark[data-tone="on-white"] { border-radius: 7px; background: #fff; }
-.tool-loop-item[data-wordmark] .tool-mark { width: 104px; }
-.tool-loop-item[data-wordmark] .tool-mark[data-tone="on-white"] { width: 43px; height: 43px; padding: 3px; }
 
 .photography { padding-block-start: clamp(34px, 4.1vw, 70px); }
 
@@ -979,5 +980,12 @@ html:has(.lightbox[open]) .lightbox > img { cursor: auto !important; }
   .tool-loop-toggle, .tool-loop-list[aria-hidden="true"] { display: none; }
   .tool-loop-window { mask-image: none; }
   .tool-loop-track { width: 100%; animation: none; }
-  .tool-loop-list { flex-wrap: wrap; gap: 14px 22px; padding: 0; }
+  .tool-loop-list {
+    width: 100%;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+    gap: 14px 22px;
+    padding: 0;
+  }
+  .tool-loop-item { min-width: 0; white-space: normal; }
 }

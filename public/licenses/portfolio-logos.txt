@@ -11,7 +11,7 @@ https://www.rizomuv.com/writing-and-branding-guidelines/
 3ds Max uses the full Autodesk product icon.
 https://www.autodesk.com/products/3ds-max/overview
 
-SpeedTree uses the white wordmark from the product documentation.
+The SpeedTree icon comes from the white wordmark in the product documentation.
 https://docs9.speedtree.com/modeler/doku.php?id=start
 
 Eagle, ZBrush and Marmoset Toolbag use the icons published by their makers.
@@ -30,8 +30,11 @@ The QQ icon comes from Font Awesome Free 6.7.2 by Fonticons, Inc. The original v
 https://fontawesome.com/icons/qq?f=brands&s=solid
 https://creativecommons.org/licenses/by/4.0/
 
-The Blender Foundation wordmark comes from Devicon 2.18.0.
+The Blender application icon comes from the official Blender source repository.
+https://github.com/blender/blender/blob/f7292f3f30c4c23b87b964e9f7c6c38f82c1a6c9/release/freedesktop/icons/scalable/apps/blender.svg
 https://www.blender.org/about/logo/
+
+The older Blender wordmark and mark assets come from Devicon 2.18.0.
 https://github.com/devicons/devicon
 
 The MIT License (MIT)
