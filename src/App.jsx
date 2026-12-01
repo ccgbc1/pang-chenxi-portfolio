@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import ColorBends from './ColorBends.jsx'
 import GradualBlur from './GradualBlur.jsx'
+import Grainient from './Grainient.jsx'
 import Work, { Photography } from './Gallery.jsx'
 import { usePortfolioMotion } from './motion.js'
 import PillNav from './PillNav.jsx'
@@ -29,7 +29,7 @@ const navigationStyle = {
   '--pn-x': 'clamp(20px, 1vw, 24px)',
 }
 const prismColors = ['#91bbdc', '#596b9b', '#487288', '#b38a69']
-const heroBendColors = ['#ff5c7a', '#8a5cff', '#00ffd1']
+const heroTransitionColors = ['#120f17', '#12293d', '#288080', '#344b65', '#617f85']
 
 function Header() {
   const headerRef = useRef(null)
@@ -221,21 +221,18 @@ function Hero() {
 
 function HeroTransition() {
   return (
-    <div className="portfolio-color-bends" aria-hidden="true">
-      <ColorBends
-        colors={heroBendColors}
-        rotation={88}
-        speed={0.22}
-        scale={1.8}
-        frequency={1}
-        warpStrength={1}
-        mouseInfluence={1}
-        noise={0.14}
-        parallax={0.5}
-        iterations={1}
-        intensity={1.5}
-        bandWidth={4.5}
-        transparent
+    <div className="portfolio-grainient" aria-hidden="true">
+      <Grainient
+        colors={heroTransitionColors}
+        angle={3}
+        flow={0.75}
+        silk={0}
+        grainAmount={0.08}
+        speed={0.7}
+        grainSize={0.9}
+        saturation={0.98}
+        stir={1.15}
+        dpr={1.25}
       />
     </div>
   )

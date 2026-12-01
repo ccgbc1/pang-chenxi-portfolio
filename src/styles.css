@@ -242,7 +242,7 @@ button:focus-visible, a:focus-visible {
 }
 
 .portfolio-content::before,
-.portfolio-color-bends {
+.portfolio-grainient {
   position: absolute;
   z-index: -1;
   inset-inline: 0;
@@ -266,8 +266,8 @@ button:focus-visible, a:focus-visible {
   );
 }
 
-.portfolio-color-bends {
-  opacity: .72;
+.portfolio-grainient {
+  opacity: .82;
   mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 55%, transparent 97%);
 }
 
