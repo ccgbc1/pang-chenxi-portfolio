@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import ColorBends from './ColorBends.jsx'
 import GradualBlur from './GradualBlur.jsx'
 import Work, { Photography } from './Gallery.jsx'
 import { usePortfolioMotion } from './motion.js'
@@ -28,6 +29,7 @@ const navigationStyle = {
   '--pn-x': 'clamp(20px, 1vw, 24px)',
 }
 const prismColors = ['#91bbdc', '#596b9b', '#487288', '#b38a69']
+const heroBendColors = ['#ff5c7a', '#8a5cff', '#00ffd1']
 
 function Header() {
   const headerRef = useRef(null)
@@ -217,6 +219,28 @@ function Hero() {
   )
 }
 
+function HeroTransition() {
+  return (
+    <div className="portfolio-color-bends" aria-hidden="true">
+      <ColorBends
+        colors={heroBendColors}
+        rotation={88}
+        speed={0.22}
+        scale={1.8}
+        frequency={1}
+        warpStrength={1}
+        mouseInfluence={1}
+        noise={0.14}
+        parallax={0.5}
+        iterations={1}
+        intensity={1.5}
+        bandWidth={4.5}
+        transparent
+      />
+    </div>
+  )
+}
+
 function About() {
   return (
     <section className="about" id="about" aria-labelledby="about-title">
@@ -331,6 +355,7 @@ export default function App() {
       <main id="main-content">
         <Hero />
         <div className="portfolio-content">
+          <HeroTransition />
           <div className="portfolio-prism" aria-hidden="true">
             <Prism
               animationType="rotate"

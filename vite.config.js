@@ -87,7 +87,10 @@ export default defineConfig(({ command }) => {
     base: './',
     define: { __PORTFOLIO_STREAM_FILMS__: JSON.stringify(streamFilms) },
     plugins: [react(), portfolioHtml(streamFilms)],
-    // The inlined entry resolves lazy chunks relative to the HTML file.
-    build: streamFilms ? { rolldownOptions: { output: { entryFileNames: '[name]-[hash].js' } } } : undefined,
+    build: {
+      rolldownOptions: {
+        output: streamFilms ? { entryFileNames: '[name]-[hash].js' } : { codeSplitting: false },
+      },
+    },
   }
 })

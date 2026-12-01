@@ -241,14 +241,18 @@ button:focus-visible, a:focus-visible {
   background: var(--ink);
 }
 
-.portfolio-content::before {
-  content: "";
+.portfolio-content::before,
+.portfolio-color-bends {
   position: absolute;
   z-index: -1;
   inset-inline: 0;
   top: calc(-1 * var(--transition-rise));
   height: calc(var(--transition-rise) + var(--transition-depth));
   pointer-events: none;
+}
+
+.portfolio-content::before {
+  content: "";
   background: radial-gradient(ellipse 82% 77% at 54% 43%, #303f4d, #23323e 61%, #121b22 100%);
   mask-image: linear-gradient(
     to bottom,
@@ -260,6 +264,11 @@ button:focus-visible, a:focus-visible {
     #0008 calc(var(--transition-rise) + var(--transition-depth) * .59),
     transparent
   );
+}
+
+.portfolio-color-bends {
+  opacity: .72;
+  mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 55%, transparent 97%);
 }
 
 .portfolio-prism {
