@@ -554,6 +554,20 @@ export default function Work() {
               autoScroll={scene.id === 'wuxian'}
             />
           </div>
+          {scene.planning && (
+            <section className="scene-planning" aria-labelledby="scene-planning-title">
+              <div>
+                <h4 id="scene-planning-title">制作规划</h4>
+                <p>{scene.planning.description}</p>
+              </div>
+              <ImageCollection
+                key={scene.id}
+                className="scene-planning-preview"
+                label={`${scene.title} 制作规划图`}
+                images={scene.planning.images}
+              />
+            </section>
+          )}
         </div>
         <section className="asset-section" aria-labelledby="model-assets-title">
           <h3 id="model-assets-title">模型资产</h3>

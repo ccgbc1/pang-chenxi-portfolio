@@ -600,6 +600,33 @@ button:focus-visible, a:focus-visible {
 .scene-stills .image-tile > img { scale: 1.04; }
 .scene-stills .image-tile:hover > img { scale: 1.075; }
 .scene-stills .image-tile:focus-visible { outline-offset: -3px; }
+
+.scene-planning {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  row-gap: 12px;
+  margin-top: clamp(8px, 1.15vw, 18px);
+  padding-top: clamp(14px, 1.7vw, 28px);
+  border-top: 1px solid var(--line);
+}
+
+.scene-planning h4 {
+  margin: 0 0 .5em;
+  font-size: clamp(1.125rem, 1.65vw, 1.625rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.scene-planning p { max-width: 24em; color: var(--muted); font-size: .9rem; line-height: 1.65; }
+.scene-planning-preview { min-width: 0; }
+.scene-planning-preview .image-tile {
+  aspect-ratio: 1280 / 552;
+  border-radius: calc(var(--scene-radius) / 2);
+  background: #fcfcfc;
+}
+
 .asset-section {
   margin-top: clamp(32px, 5.4vw, 77px);
 }

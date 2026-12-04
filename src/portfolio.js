@@ -10,11 +10,11 @@ function art(slug, alt, fullExtension = 'webp') {
 
 const poster = (slug) => media(`posters/${slug}.webp`)
 // Size the player to the picture inside the encoded frame.
-const film = (slug, duration, frameAspect) => ({
+const film = (slug, duration, frameAspect, cover = poster(slug)) => ({
   src: media(__PORTFOLIO_STREAM_FILMS__
     ? `films/streams/${slug}/index.m3u8`
     : `films/${slug}-4k.mp4`),
-  poster: poster(slug),
+  poster: cover,
   duration,
   frameAspect,
 })
@@ -71,6 +71,7 @@ export const social = {
 }
 
 const cloudedSummit = art('clouded-summit', '露出层层云雾的雪峰')
+const strandedCover = poster('stranded-shipwreck-ravine')
 export const contactBackdrop = cloudedSummit.full
 
 export const scenes = [
@@ -85,6 +86,10 @@ export const scenes = [
       { label: '四处核心场景', text: '河边 → 村庄 → 洞穴 → 寺庙' },
       { label: '参考与资产', text: '参考 AI 场景概念图，自制部分植被与寺庙构件。' },
     ],
+    planning: {
+      description: '用地形白模梳理四处场景的衔接与高差，并整理建筑、植被和雾天光影参考。',
+      images: [art('wuxian-production-plan', '雾现制作规划，包含湖边、村庄、山洞与寺庙的分区、白模与概念参考')],
+    },
     images: [
       art('temple-entrance', '雾中亮灯的寺庙山门与前院'),
       art('ancient-tree-courtyard', '古树下的石阶通往林雾中的寺院'),
@@ -111,7 +116,11 @@ export const scenes = [
       { label: '场景定位', text: '海浪侵蚀小岛形成的山谷。' },
       { label: '场景调整', text: '在原作基础上沿山势增设梯田，并重新组织村落排布，让山谷更有生活气息。' },
     ],
-    images: [art('moonlit-passage', '月光下的峡谷、山间石阶与沿途灯火')],
+    images: [
+      art('moonlit-passage', '月光下的峡谷、山间石阶与沿途灯火'),
+      art('rift-village-path', '山谷里的村道、木屋与石砌梯田'),
+      art('rift-twin-peaks', '夜雾中耸立的双峰与山间村落的灯火'),
+    ],
   },
   {
     id: 'ginkgo-courtyard',
@@ -133,13 +142,20 @@ export const scenes = [
   {
     id: 'stranded',
     title: '搁浅',
-    video: film('stranded', '0:29', '3840 / 1424'),
+    video: film('stranded', '0:29', '3840 / 1424', strandedCover),
     creation: '个人创作',
     productionTime: '4 天',
     notes: [
       { label: '场景定位', text: '风暴过后留在海滩上的遗迹。' },
     ],
-    images: [art('shipwreck-cove', '从临海洞口望向海湾、沉船桅杆和远山')],
+    images: [
+      {
+        full: strandedCover,
+        thumb: media('gallery/stranded-shipwreck-ravine-thumb.webp'),
+        alt: '雾气笼罩的峡湾中，帆船搁浅在岩壁之间',
+      },
+      art('shipwreck-cove', '从临海洞口望向海湾、沉船桅杆和远山'),
+    ],
   },
   {
     id: 'cyberhouse',
