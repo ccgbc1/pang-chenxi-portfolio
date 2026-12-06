@@ -1,8 +1,8 @@
 const media = (file) => `${import.meta.env.BASE_URL}media/${file}`
 
-function art(slug, alt, fullExtension = 'webp') {
+function art(slug, alt) {
   return {
-    full: media(`gallery/${slug}.${fullExtension}`),
+    full: media(`gallery/${slug}.webp`),
     thumb: media(`gallery/${slug}-thumb.webp`),
     alt,
   }
@@ -86,10 +86,22 @@ export const scenes = [
       { label: '四处核心场景', text: '河边 → 村庄 → 洞穴 → 寺庙' },
       { label: '参考与资产', text: '参考 AI 场景概念图，自制部分植被与寺庙构件。' },
     ],
-    planning: {
-      description: '用地形白模梳理四处场景的衔接与高差，并整理建筑、植被和雾天光影参考。',
-      images: [art('wuxian-production-plan', '雾现制作规划，包含湖边、村庄、山洞与寺庙的分区、白模与概念参考')],
-    },
+    production: [
+      {
+        id: 'planning',
+        title: '制作规划',
+        description: '用地形白模梳理四处场景的衔接与高差，并整理建筑、植被和雾天光影参考。',
+        previewAspect: '1280 / 537',
+        images: [art('wuxian-plan-board', '雾现的湖边、村庄、山洞与寺庙分区，以及白模与概念参考')],
+      },
+      {
+        id: 'assets',
+        title: '自制资产',
+        description: '多种古树与寺庙建筑，以及拆分展示的瓦屋面、门窗和木构件。',
+        previewAspect: '1280 / 536',
+        images: [art('wuxian-custom-assets', '雾现的自制古树、寺庙建筑与拆分构件')],
+      },
+    ],
     images: [
       art('temple-entrance', '雾中亮灯的寺庙山门与前院'),
       art('ancient-tree-courtyard', '古树下的石阶通往林雾中的寺院'),
@@ -116,6 +128,15 @@ export const scenes = [
       { label: '场景定位', text: '海浪侵蚀小岛形成的山谷。' },
       { label: '场景调整', text: '在原作基础上沿山势增设梯田，并重新组织村落排布，让山谷更有生活气息。' },
     ],
+    production: [
+      {
+        id: 'planning',
+        title: '制作规划',
+        description: '用峡谷白模与道路流线图梳理村落和梯田的布局，并整理冷灰夜雾的光影参考。',
+        previewAspect: '1280 / 595',
+        images: [art('rift-plan-board', '裂谷的梯田村落分区、峡谷白模、道路流线与夜雾参考')],
+      },
+    ],
     images: [
       art('moonlit-passage', '月光下的峡谷、山间石阶与沿途灯火'),
       art('rift-village-path', '山谷里的村道、木屋与石砌梯田'),
@@ -131,6 +152,22 @@ export const scenes = [
     notes: [
       { label: '场景定位', text: '位于山顶的荒废寺庙。' },
       { label: '自制资产', text: '场景中的核心植被与建筑均为自制资产。' },
+    ],
+    production: [
+      {
+        id: 'planning',
+        title: '制作规划',
+        description: '用白模梳理山顶寺院与林间野道的衔接，并整理秋日银杏和林间薄雾的参考。',
+        previewAspect: '1280 / 559',
+        images: [art('ginkgo-courtyard-plan-board', '荒林寺的山顶选址、寺院白模与秋日银杏参考')],
+      },
+      {
+        id: 'assets',
+        title: '自制资产',
+        description: '金色银杏古树与寺庙建筑，以及拆分展示的屋面、门窗和木构件。',
+        previewAspect: '1280 / 536',
+        images: [art('ginkgo-courtyard-custom-assets', '荒林寺的自制金色银杏、寺庙建筑与拆分构件')],
+      },
     ],
     images: [
       art('ginkgo-courtyard', '金色银杏旁的古院台阶与建筑'),
@@ -165,11 +202,6 @@ export const scenes = [
     images: [art('riverside-structure', '林雾与浅水环绕的黄色模块建筑')],
   },
 ]
-
-export const modelAssetOverview = {
-  ...art('model-assets-overview', '古建筑模块、屋顶构件与树木模型总览', 'jpg'),
-  cropAspect: 2.4,
-}
 
 export const photographs = [
   art('sunrise-summit', '日出前后，雪峰山尖映出暖光'),

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useImageEntrances } from './motion.js'
 import SectionHeading from './SectionHeading.jsx'
 import { PortfolioButton } from './SpecularButton.jsx'
-import { modelAssetOverview, photographs, sceneLink, scenes } from './portfolio.js'
+import { photographs, sceneLink, scenes } from './portfolio.js'
 
 function Lightbox({ images, index, onSelect, onClose }) {
   const dialogRef = useRef(null)
@@ -46,8 +46,7 @@ function Lightbox({ images, index, onSelect, onClose }) {
   return (
     <dialog
       ref={dialogRef}
-      className={image.cropAspect ? 'lightbox lightbox--cropped' : 'lightbox'}
-      style={{ '--image-crop-aspect': image.cropAspect }}
+      className="lightbox"
       aria-label="大图查看"
       onClose={onClose}
       onKeyDown={handleKeys}
@@ -70,7 +69,6 @@ function ImageTiles({ images, onSelect, duplicate = false, preload = false }) {
     <div key={image.thumb} className={image.panorama ? 'image-slot image-slot--panorama' : 'image-slot'}>
       <button
         className="image-tile"
-        style={{ '--image-crop-aspect': image.cropAspect }}
         type="button"
         onClick={() => onSelect(index)}
         aria-label={`放大 ${image.alt}`}
@@ -554,25 +552,28 @@ export default function Work() {
               autoScroll={scene.id === 'wuxian'}
             />
           </div>
-          {scene.planning && (
-            <section className="scene-planning" aria-labelledby="scene-planning-title">
-              <div>
-                <h4 id="scene-planning-title">制作规划</h4>
-                <p>{scene.planning.description}</p>
-              </div>
-              <ImageCollection
-                key={scene.id}
-                className="scene-planning-preview"
-                label={`${scene.title} 制作规划图`}
-                images={scene.planning.images}
-              />
-            </section>
-          )}
+          {scene.production?.map(({ id, title, description, previewAspect, images }) => {
+            const headingId = `${scene.id}-${id}-heading`
+            return (
+              <section
+                key={headingId}
+                className="scene-production"
+                aria-labelledby={headingId}
+                style={{ '--production-preview-aspect': previewAspect }}
+              >
+                <div>
+                  <h4 id={headingId}>{title}</h4>
+                  <p>{description}</p>
+                </div>
+                <ImageCollection
+                  className="scene-production-preview"
+                  label={`${scene.title} ${title}`}
+                  images={images}
+                />
+              </section>
+            )
+          })}
         </div>
-        <section className="asset-section" aria-labelledby="model-assets-title">
-          <h3 id="model-assets-title">模型资产</h3>
-          <ImageCollection className="asset-image" label="模型资产图片" images={[modelAssetOverview]} />
-        </section>
       </div>
     </section>
   )
